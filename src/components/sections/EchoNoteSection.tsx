@@ -16,7 +16,7 @@ export const EchoNoteSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="text-[12px] font-bold text-ocean-blue uppercase tracking-widest">Project & Work Management</span>
             <span className="px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider border border-emerald-200">
-              Live Product
+              Active product
             </span>
           </div>
 
@@ -39,7 +39,7 @@ export const EchoNoteSection: React.FC = () => {
             onClick={() => trackEvent('outbound_product_click', { product: 'echonote', source: 'echonote_section' })}
             className="group inline-flex w-fit items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-ocean-blue text-white text-[15px] font-bold hover:bg-blue-600 transition-all shadow-lg hover:shadow-xl hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-ocean-blue"
           >
-            Launch EchoNote (Live App)
+            Open EchoNote
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
