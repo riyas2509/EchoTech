@@ -10,31 +10,31 @@ export interface FAQItem {
 export const faqItems: FAQItem[] = [
   {
     question: "What is EchoTech?",
-    answer: "EchoTech is a technology company building an interconnected ecosystem of human-centered intelligent software. Our mission is to reduce repetitive cognitive load, preserve human judgment, and bridge the gap between initial thinking and concrete execution."
+    answer: "EchoTech is a human-centric technology company that researches, designs, and develops intelligent technologies and innovative products to empower individuals, enhance human capabilities, and simplify complex challenges."
   },
   {
-    question: "What problem does EchoTech solve?",
-    answer: "Modern knowledge work is hindered by fragmented tools, noisy communication channels, forgotten meeting decisions, and friction between ideas and action. EchoTech builds unified, human-directed software that transforms unstructured thoughts and conversations into structured execution."
+    question: "What does human-centric technology mean at EchoTech?",
+    answer: "It means building technology that strengthens human agency. We value human control, transparency, meaningful outcomes, responsible intelligence, accessibility, and informed decision-making."
   },
   {
-    question: "What is the relationship between EchoTech and EchoNote?",
-    answer: "EchoTech is the parent company and software ecosystem creator. EchoNote is EchoTech's flagship live product—an audio intelligence and decision memory workspace that captures conversations and automatically surfaces decisions, action items, and searchable timelines.",
+    question: "What is EchoTech's core philosophy?",
+    answer: "Technology should empower humanity, not diminish human agency."
+  },
+  {
+    question: "What is EchoNote?",
+    answer: "EchoNote is EchoTech's active project management product. It is designed to help teams plan projects, manage tasks and dependencies, collaborate, track progress, and improve work visibility. Meeting intelligence, where available, supports project workflows rather than defining the product.",
     hasLink: true,
-    linkText: "Try EchoNote Live",
+    linkText: "Explore EchoNote",
     linkHref: "https://echonote-25.vercel.app/",
     isExternal: true
   },
   {
-    question: "Which EchoTech products are available today?",
-    answer: "EchoNote is a live product accessible right now at https://echonote-25.vercel.app/. EchoOS is also a live product in its execution environment. The remaining products in our pipeline—Thinkoria (in design & architecture), ProtoLens (in design & research), and LifeCapital (in product architecture)—are currently in active development."
+    question: "How does EchoTech approach research and product development?",
+    answer: "We investigate problems, review evidence, test assumptions, and assess feasibility and strategic fit before committing to product development. We distinguish demonstrated results from hypotheses and avoid presenting future plans as current capabilities."
   },
   {
-    question: "How do the five products in the ecosystem connect?",
-    answer: "The ecosystem is organized around a continuous workflow: (1) EchoNote captures conversational context; (2) Thinkoria explores alternative reasoning; (3) ProtoLens validates market feasibility; (4) EchoOS executes approved workflows via agents; and (5) LifeCapital aligns ongoing execution with long-term strategic and capital goals."
-  },
-  {
-    question: "How can I access live products or get in touch for business inquiries?",
-    answer: "You can use EchoNote immediately at its live destination. For general inquiries, product conversations, enterprise licensing, or partnerships, you can reach the EchoTech team directly through our Contact page or at riya@echotechai.in.",
+    question: "How can I contact EchoTech?",
+    answer: "For general inquiries, product conversations, enterprise discussions, or partnerships, contact the EchoTech team through our Contact page or at riya@echotechai.in.",
     hasLink: true,
     linkText: "Contact EchoTech",
     linkHref: "/contact",
