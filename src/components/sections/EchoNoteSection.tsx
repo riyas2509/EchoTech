@@ -60,8 +60,8 @@ export const EchoNoteSection: React.FC = () => {
             {/* Header */}
             <div className="h-14 sm:h-16 lg:h-20 border-b border-mist-gray flex items-center px-4 sm:px-6 lg:px-8 justify-between bg-cloud-gray/50">
                <div className="flex items-center gap-3">
-                 <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
-                 <span className="text-[14px] font-bold text-slate-700">Website launch project</span>
+                 <div className="w-3 h-3 rounded-full bg-emerald-500" />
+                 <span className="text-[14px] font-bold text-slate-700">Product launch project</span>
                </div>
                <span className="text-[14px] font-bold text-slate-400">Sprint 04</span>
             </div>
@@ -69,15 +69,39 @@ export const EchoNoteSection: React.FC = () => {
             {/* Content Area */}
             <div className="p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-6 lg:gap-8 bg-white/50 backdrop-blur-md min-h-[300px] sm:min-h-[360px] lg:h-[450px]">
 
-              {/* Waveform Animation */}
-              <div className="flex items-end justify-center gap-0.5 sm:gap-1 h-16 sm:h-20 lg:h-24 mb-1 sm:mb-2">
-                {[...Array(24)].map((_, i) => (
+              {/* Illustrative project timeline */}
+              <div className="flex flex-col gap-3 sm:gap-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Project milestones</span>
+                  <span className="text-[10px] font-semibold text-slate-400">Illustrative view</span>
+                </div>
+                {[
+                  { label: 'Define project scope', status: 'Complete', progress: '100%' },
+                  { label: 'Review design', status: 'In progress', progress: '65%' },
+                  { label: 'Prepare release', status: 'Planned', progress: '12%' }
+                ].map((milestone, index) => (
                   <motion.div
-                    key={i}
-                    animate={reduceMotion ? { height: '35%' } : { height: ["20%", `${(i * 17) % 80 + 20}%`, "20%"] }}
-                    transition={{ duration: 1.5, repeat: reduceMotion ? 0 : Infinity, delay: i * 0.05 }}
-                    className="w-1 sm:w-1.5 bg-ocean-blue rounded-full opacity-80"
-                  />
+                    key={milestone.label}
+                    initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="rounded-xl border border-slate-100 bg-white p-3"
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[12px] sm:text-[13px] font-semibold text-slate-700">{milestone.label}</span>
+                      <span className="text-[10px] font-semibold text-slate-400 shrink-0">{milestone.status}</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                      <motion.div
+                        initial={{ width: reduceMotion ? milestone.progress : '0%' }}
+                        whileInView={{ width: milestone.progress }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7, delay: 0.15 + index * 0.1 }}
+                        className="h-full rounded-full bg-ocean-blue"
+                      />
+                    </div>
+                  </motion.div>
                 ))}
               </div>
 
@@ -94,7 +118,7 @@ export const EchoNoteSection: React.FC = () => {
                 <div className="bg-ice-blue p-3 sm:p-4 lg:p-5 rounded-2xl border border-sky-blue/30 shadow-sm flex flex-col gap-2 sm:gap-3">
                   <div className="flex items-center gap-2 text-ocean-blue">
                     <MessageSquare size={18} />
-                    <span className="text-[12px] font-bold uppercase tracking-wide">Decision</span>
+                    <span className="text-[12px] font-bold uppercase tracking-wide">Project update</span>
                   </div>
                   <span className="text-[14px] font-bold text-slate-800">Design review due Friday</span>
                 </div>
