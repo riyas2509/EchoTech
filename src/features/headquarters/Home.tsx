@@ -17,8 +17,8 @@ const Home: React.FC = () => {
   return (
     <div className="w-full min-h-screen bg-cotton-white flex flex-col overflow-x-hidden">
       <SEO
-        title="EchoTech — Intelligent, Human-Centered Software Ecosystem"
-        description="EchoTech builds an interconnected ecosystem of intelligent software that helps people capture knowledge, think clearly, validate ideas, and turn decisions into execution."
+        title="EchoTech — Human-Centric Technology Company"
+        description="EchoTech researches, designs, and develops human-centric technologies and innovative products that empower individuals, enhance human capabilities, and simplify complex challenges."
         faq={faqItems}
       />
       {/* Chapter 1: The New Era */}
