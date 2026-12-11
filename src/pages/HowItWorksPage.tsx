@@ -4,12 +4,12 @@ import { SEO } from '@/components/common/SEO';
 import { Search, FlaskConical, ClipboardCheck, Lightbulb, GitBranch, BookOpen } from 'lucide-react';
 
 const steps = [
-  { number: '01', title: 'Define the question', description: 'Start with a real human problem, a research question, or an opportunity worth investigating.', icon: Search },
-  { number: '02', title: 'Understand the evidence', description: 'Review existing knowledge, competing approaches, user needs, and the assumptions behind the opportunity.', icon: BookOpen },
-  { number: '03', title: 'Research and experiment', description: 'Choose a suitable method, test the important assumptions, and document what the evidence actually shows.', icon: FlaskConical },
-  { number: '04', title: 'Evaluate the opportunity', description: 'Assess user value, feasibility, risks, accessibility, and alignment with human control and advancement.', icon: ClipboardCheck },
-  { number: '05', title: 'Choose the next step', description: 'Decide whether to publish findings, continue research, incubate a product, develop it, or stop.', icon: GitBranch },
-  { number: '06', title: 'Learn from real use', description: 'Measure outcomes, listen to users, and use what is learned to improve the product and future decisions.', icon: Lightbulb }
+  { number: '01', title: 'Define the question', description: 'Identify a research question or opportunity that is worth investigating.', icon: Search },
+  { number: '02', title: 'Review existing knowledge', description: 'Examine existing knowledge, competing approaches, and credible evidence related to the question.', icon: BookOpen },
+  { number: '03', title: 'Design and conduct research', description: 'Choose suitable methods and conduct research or experiments to investigate the opportunity.', icon: FlaskConical },
+  { number: '04', title: 'Assess the evidence', description: 'Interpret the findings and assess whether the underlying problem or opportunity is validated.', icon: ClipboardCheck },
+  { number: '05', title: 'Evaluate product potential', description: 'Assess product opportunity, feasibility, risks, and strategic fit before committing to development.', icon: GitBranch },
+  { number: '06', title: 'Make an evidence-based decision', description: 'Decide whether to publish findings, continue research, incubate a product, or stop the work.', icon: Lightbulb }
 ];
 
 const HowItWorksPage: React.FC = () => {
