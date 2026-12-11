@@ -67,7 +67,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, faq }) => {
         "name": "EchoTech",
         "url": `${siteUrl}/`,
         "logo": `${siteUrl}/assets/echotech-icon.png`,
-        "description": "EchoTech is a technology company building an interconnected ecosystem of human-centered intelligent software designed to reduce cognitive load and bridge the gap between thinking and doing.",
+        "description": "EchoTech is a human-centric technology company researching, designing, and developing technologies that empower individuals, enhance human capabilities, and simplify complex challenges.",
         "sameAs": [
           "https://www.linkedin.com/in/riya-shah-335056290/",
           "https://github.com/riyas2509"
@@ -78,7 +78,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, faq }) => {
         "@id": `${siteUrl}/#website`,
         "url": `${siteUrl}/`,
         "name": "EchoTech",
-        "description": "Intelligent, human-centered software ecosystem.",
+        "description": "Human-centric technology that empowers people and strengthens human agency.",
         "publisher": {
           "@id": `${siteUrl}/#organization`
         }
