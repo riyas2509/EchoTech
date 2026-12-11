@@ -62,7 +62,7 @@ export const ScrollStorySection: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="how-work-moves" className="relative w-full bg-slate-950 text-white" style={{ minHeight: '320vh' }}>
-      <div className="sticky top-[64px] min-h-[calc(100svh-64px)] flex items-center overflow-hidden py-5 sm:py-8">
+      <div className="sticky top-[80px] min-h-[calc(100svh-80px)] flex items-center overflow-hidden py-5 sm:py-8">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-32 -right-20 w-[420px] h-[420px] rounded-full bg-ocean-blue/10 blur-[110px]" />
           <div className="absolute -bottom-40 -left-20 w-[460px] h-[460px] rounded-full bg-violet/10 blur-[120px]" />
@@ -128,7 +128,7 @@ export const ScrollStorySection: React.FC = () => {
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
                 <motion.div style={{ width: progressScale }} className="h-full bg-gradient-to-r from-sky-blue to-violet" />
               </div>
-              <div className="flex items-center justify-between gap-3 mb-4 sm:mb-4 sm:mb-7">
+              <div className="flex items-center justify-between gap-3 mb-4 sm:mb-7">
                 <span className="text-[10px] font-bold tracking-[0.18em] text-slate-500 uppercase">Project workflow / {active.number}</span>
                 <span className="inline-flex items-center gap-2 text-[10px] font-semibold text-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Illustrative experience
