@@ -110,7 +110,7 @@ export const HeroSection: React.FC = () => {
               <span className="text-[10px] sm:text-[11px] text-slate-400 font-semibold uppercase tracking-wider">EchoNote</span>
             </div>
             <div className="py-4">
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">Current project</p>
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">Illustrative project view</p>
               <p className="text-[16px] sm:text-[18px] font-bold text-slate-900 mb-3">Website launch</p>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <motion.div
@@ -122,7 +122,7 @@ export const HeroSection: React.FC = () => {
                 />
               </div>
               <div className="flex justify-between mt-2 text-[11px] text-slate-400">
-                <span>Project progress</span><span>62%</span>
+                <span>Example progress</span><span>62%</span>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -144,7 +144,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ delay: 0.3 }}
                 className="rounded-2xl bg-slate-50 border border-slate-200 p-3"
               >
-                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Dependencies</span>
+                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Planning</span>
                 <span className="text-[17px] font-bold text-slate-900">Milestones</span>
                 <span className="block text-[11px] text-slate-500">Track delivery stages</span>
               </motion.div>
@@ -162,7 +162,7 @@ export const HeroSection: React.FC = () => {
             className="relative w-full max-w-[650px] bg-white/70 backdrop-blur-2xl rounded-[40px] p-8 shadow-ambient border border-white flex flex-col gap-6"
           >
 
-            {/* Conversation Input Simulation */}
+            {/* Illustrative project workspace */}
             <div className="flex gap-4 items-end mb-4">
               <div className="w-12 h-12 rounded-full bg-cloud-gray border border-mist-gray flex items-center justify-center shrink-0">
                 <MessageSquare size={20} className="text-slate-400" />
