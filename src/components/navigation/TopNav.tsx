@@ -81,7 +81,9 @@ export const TopNav: React.FC = () => {
         <div className="md:hidden flex items-center">
           <button
             className="text-slate-900 font-medium rounded-md px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}\n            aria-expanded={mobileMenuOpen}\n            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? 'Close' : 'Menu'}
           </button>
