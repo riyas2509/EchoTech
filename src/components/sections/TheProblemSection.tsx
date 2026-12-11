@@ -1,182 +1,168 @@
-import React, { useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { CalendarDays, Mail, MessageSquare, FileText, Bell, MessagesSquare, ArrowDown, Check, RotateCcw, Sparkles } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { CalendarDays, Mail, MessageSquare, FileText, Bell, MessagesSquare, CheckCircle2, ListTodo, FolderKanban, Users } from 'lucide-react';
 
 const fragments = [
-  { id: 'chat', source: 'TEAM CHAT', title: 'A decision buried in chat', detail: '“Let’s move the launch review to Thursday.”', icon: MessagesSquare, tone: 'blue' },
-  { id: 'calendar', source: 'CALENDAR', title: 'Two things at once', detail: 'Design review overlaps with the project sync.', icon: CalendarDays, tone: 'amber' },
-  { id: 'document', source: 'DOCUMENT', title: 'Feedback without an owner', detail: '“Can someone take another look at section three?”', icon: FileText, tone: 'violet' },
-  { id: 'meeting', source: 'MEETING NOTES', title: 'An action item goes missing', detail: 'The team agreed on a next step, but nobody logged it.', icon: MessageSquare, tone: 'rose' },
-  { id: 'notifications', source: 'NOTIFICATIONS', title: 'Attention pulled in six directions', detail: 'Updates arrive across different tools and channels.', icon: Bell, tone: 'slate' },
-  { id: 'email', source: 'EMAIL', title: 'Important context in a long thread', detail: 'The latest requirement is hidden in a forwarded reply.', icon: Mail, tone: 'teal' }
+  { id: 'chat', label: 'Team chat', detail: 'Decisions buried in conversations', icon: MessagesSquare, desktop: 'left-[5%] top-[18%]', mobile: 'left-[1%] top-[14%]', dx: -210, dy: -120, rotate: -12 },
+  { id: 'calendar', label: 'Calendar', detail: 'Schedules competing for attention', icon: CalendarDays, desktop: 'right-[5%] top-[15%]', mobile: 'right-[1%] top-[14%]', dx: 210, dy: -120, rotate: 12 },
+  { id: 'documents', label: 'Documents', detail: 'Context spread across files', icon: FileText, desktop: 'left-[0%] top-[53%]', mobile: 'left-[1%] top-[43%]', dx: -235, dy: 0, rotate: -9 },
+  { id: 'meetings', label: 'Meeting notes', detail: 'Actions lost after the meeting', icon: MessageSquare, desktop: 'right-[0%] top-[53%]', mobile: 'right-[1%] top-[43%]', dx: 235, dy: 0, rotate: 9 },
+  { id: 'notifications', label: 'Notifications', detail: 'Constant interruptions', icon: Bell, desktop: 'left-[13%] bottom-[5%]', mobile: 'left-[1%] bottom-[8%]', dx: -175, dy: 120, rotate: 10 },
+  { id: 'email', label: 'Email', detail: 'Important details in long threads', icon: Mail, desktop: 'right-[13%] bottom-[5%]', mobile: 'right-[1%] bottom-[8%]', dx: 175, dy: 120, rotate: -10 }
 ] as const;
 
-const toneStyles: Record<string, string> = {
-  blue: 'border-sky-200 bg-sky-50/90 text-sky-700',
-  amber: 'border-amber-200 bg-amber-50/90 text-amber-700',
-  violet: 'border-violet-200 bg-violet-50/90 text-violet-700',
-  rose: 'border-rose-200 bg-rose-50/90 text-rose-700',
-  slate: 'border-slate-200 bg-slate-50 text-slate-700',
-  teal: 'border-teal-200 bg-teal-50/90 text-teal-700'
+const OrbitFragment = ({ fragment, progress, reduceMotion, mobile = false }: {
+  fragment: typeof fragments[number];
+  progress: MotionValue<number>;
+  reduceMotion: boolean;
+  mobile?: boolean;
+}) => {
+  const x = useTransform(progress, [0, 0.28, 0.82, 1], [0, fragment.dx * 0.18, 0, 0]);
+  const y = useTransform(progress, [0, 0.28, 0.82, 1], [0, fragment.dy * 0.18, 0, 0]);
+  const rotate = useTransform(progress, [0, 0.35, 0.85, 1], [fragment.rotate, fragment.rotate * 1.5, 0, 0]);
+  const scale = useTransform(progress, [0, 0.45, 0.82, 1], [1, 1.04, 0.55, 0.35]);
+  const opacity = useTransform(progress, [0, 0.18, 0.68, 0.9, 1], [1, 0.92, 0.8, 0.18, 0]);
+  const Icon = fragment.icon;
+
+  return (
+    <motion.div
+      style={reduceMotion ? undefined : { x, y, rotate, scale, opacity }}
+      className={`absolute z-20 w-[46%] max-w-[210px] sm:w-[32%] lg:w-[23%] ${mobile ? fragment.mobile : fragment.desktop}`}
+    >
+      <div className="rounded-2xl border border-white/80 bg-white/90 p-3 shadow-[0_14px_40px_rgba(15,23,42,0.11)] backdrop-blur-md sm:rounded-[20px] sm:p-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 sm:h-9 sm:w-9">
+            <Icon size={17} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-bold text-slate-900 sm:text-[13px]">{fragment.label}</p>
+            <p className="mt-0.5 hidden text-[10px] leading-snug text-slate-500 sm:block">{fragment.detail}</p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
 };
 
 export const TheProblemSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const [gatheredIds, setGatheredIds] = useState<string[]>([]);
-  const gatheredCount = gatheredIds.length;
-  const clarity = useMemo(() => Math.round((gatheredCount / fragments.length) * 100), [gatheredCount]);
-  const allGathered = gatheredCount === fragments.length;
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end']
+  });
 
-  const toggleFragment = (id: string) => {
-    setGatheredIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
-
-  const gatherAll = () => setGatheredIds(allGathered ? [] : fragments.map((fragment) => fragment.id));
+  const workspaceOpacity = useTransform(scrollYProgress, [0, 0.38, 0.72, 1], [0.18, 0.35, 1, 1]);
+  const workspaceScale = useTransform(scrollYProgress, [0, 0.55, 0.82, 1], [0.72, 0.78, 1, 1]);
+  const workspaceY = useTransform(scrollYProgress, [0, 0.65, 1], [34, 18, 0]);
+  const chaosOpacity = useTransform(scrollYProgress, [0, 0.7, 0.92, 1], [0.22, 0.3, 0.08, 0]);
 
   return (
-    <section id="fundamental-problem" className="relative isolate w-full overflow-hidden bg-[#F7F8FA] py-20 sm:py-24 lg:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 opacity-50 bg-[radial-gradient(circle_at_15%_20%,rgba(59,130,246,0.10),transparent_28%),radial-gradient(circle_at_85%_75%,rgba(139,92,246,0.09),transparent_30%)]" />
-        <div className="absolute inset-0 opacity-[0.22] bg-[linear-gradient(to_right,#94a3b8_1px,transparent_1px),linear-gradient(to_bottom,#94a3b8_1px,transparent_1px)] bg-[size:34px_34px]" />
-      </div>
+    <section
+      id="fundamental-problem"
+      ref={sectionRef}
+      className="relative isolate w-full bg-[#F7F8FA]"
+      style={{ minHeight: reduceMotion ? undefined : '190vh' }}
+    >
+      <div className="sticky top-0 flex min-h-screen items-center overflow-hidden py-16 sm:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_25%,rgba(59,130,246,0.12),transparent_30%),radial-gradient(circle_at_82%_72%,rgba(139,92,246,0.10),transparent_32%)]" />
+          <motion.div style={reduceMotion ? undefined : { opacity: chaosOpacity }} className="absolute inset-0 bg-[linear-gradient(to_right,#94a3b8_1px,transparent_1px),linear-gradient(to_bottom,#94a3b8_1px,transparent_1px)] bg-[size:38px_38px]" />
+        </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto mb-10 max-w-[820px] text-center sm:mb-14">
-          <motion.span
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 shadow-sm"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            The fundamental problem
-          </motion.span>
-          <motion.h2
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
-            className="text-balance text-[clamp(36px,5.2vw,66px)] font-bold leading-[1.04] tracking-[-0.045em] text-slate-950"
-          >
-            The world is too noisy to think.
-          </motion.h2>
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-[820px] text-center">
+            <motion.span
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 shadow-sm"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              The fundamental problem
+            </motion.span>
+            <h2 className="text-balance text-[clamp(36px,5.2vw,66px)] font-bold leading-[1.04] tracking-[-0.045em] text-slate-950">
+              The world is too noisy to think.
+            </h2>
+            <p className="mx-auto mt-5 max-w-[650px] text-[15px] leading-[1.75] text-slate-600 sm:text-[18px]">
+              Decisions, updates, tasks, and context orbit across too many places. The real cost is the attention lost trying to connect them.
+            </p>
+          </div>
+
+          <div className="relative mx-auto mt-8 h-[390px] max-w-[1000px] sm:mt-10 sm:h-[440px] lg:h-[470px]">
+            <motion.div
+              aria-hidden="true"
+              style={reduceMotion ? undefined : { opacity: chaosOpacity }}
+              className="absolute left-1/2 top-1/2 z-0 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-slate-300 sm:h-[340px] sm:w-[340px] lg:h-[390px] lg:w-[390px]"
+            />
+            {fragments.map((fragment) => (
+              <OrbitFragment key={fragment.id} fragment={fragment} progress={scrollYProgress} reduceMotion={!!reduceMotion} />
+            ))}
+
+            <motion.div
+              style={reduceMotion ? undefined : { opacity: workspaceOpacity, scale: workspaceScale, y: workspaceY }}
+              className="absolute left-1/2 top-1/2 z-10 w-[min(72%,420px)] -translate-x-1/2 -translate-y-1/2"
+            >
+              <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_30px_90px_rgba(15,23,42,0.18)] sm:rounded-[30px]">
+                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 sm:px-5">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">One shared workspace</span>
+                  </div>
+                  <span className="text-[9px] font-semibold text-emerald-600">IN SYNC</span>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Project overview</p>
+                      <h3 className="mt-1 text-[18px] font-bold tracking-tight text-slate-950 sm:text-[21px]">Everything in context.</h3>
+                    </div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white">
+                      <FolderKanban size={19} />
+                    </div>
+                  </div>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                      <ListTodo size={16} className="shrink-0 text-sky-600" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-bold text-slate-800">Project tasks</p>
+                        <p className="text-[10px] text-slate-500">Clear owners and next steps</p>
+                      </div>
+                      <CheckCircle2 size={15} className="text-emerald-500" />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                      <Users size={16} className="shrink-0 text-violet-600" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-bold text-slate-800">Team coordination</p>
+                        <p className="text-[10px] text-slate-500">Shared visibility and progress</p>
+                      </div>
+                      <CheckCircle2 size={15} className="text-emerald-500" />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                      <CalendarDays size={16} className="shrink-0 text-amber-600" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-bold text-slate-800">Decisions and timelines</p>
+                        <p className="text-[10px] text-slate-500">The right context, together</p>
+                      </div>
+                      <CheckCircle2 size={15} className="text-emerald-500" />
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 sm:px-5">
+                  <span className="text-[10px] font-semibold text-slate-400">Less hunting. More progress.</span>
+                  <span className="text-[10px] font-bold text-slate-900">ECHOTECH</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.12 }}
-            className="mx-auto mt-5 max-w-[650px] text-[15px] leading-[1.75] text-slate-600 sm:text-[18px]"
+            style={reduceMotion ? undefined : { opacity: workspaceOpacity }}
+            className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400"
           >
-            Decisions, updates, tasks, and context are scattered across too many places. The real cost is not just more tools — it is the attention lost trying to connect them.
+            Scroll to bring the scattered pieces together
           </motion.p>
         </div>
-
-        <div className="mb-7 flex flex-col gap-4 rounded-[26px] border border-slate-200/90 bg-white/85 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:mb-9 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-white">
-              <Sparkles size={23} />
-              <motion.span
-                aria-hidden="true"
-                className="absolute -inset-1 rounded-[19px] border border-sky-400/50"
-                animate={reduceMotion ? undefined : { scale: [1, 1.12, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Try the interaction</p>
-              <h3 className="mt-1 text-[16px] font-bold text-slate-900 sm:text-[18px]">Bring the scattered context together.</h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-slate-500">Select individual fragments, or gather them all at once.</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 sm:min-w-[250px] sm:justify-end">
-            <div className="min-w-0 flex-1 sm:flex-none">
-              <div className="mb-1.5 flex items-center justify-between gap-3 text-[10px] font-semibold text-slate-500">
-                <span>Context gathered</span>
-                <span className="tabular-nums text-slate-800">{gatheredCount}/{fragments.length}</span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 sm:w-[130px]">
-                <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-500 to-violet-500"
-                  animate={{ width: `${clarity}%` }}
-                  transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-                />
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={gatherAll}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-4 text-[12px] font-bold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
-            >
-              {allGathered ? <><RotateCcw size={14} /> Reset</> : <><Sparkles size={14} /> Gather all</>}
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {fragments.map((fragment, index) => {
-            const Icon = fragment.icon;
-            const isGathered = gatheredIds.includes(fragment.id);
-            return (
-              <motion.button
-                key={fragment.id}
-                type="button"
-                layout
-                onClick={() => toggleFragment(fragment.id)}
-                aria-pressed={isGathered}
-                initial={reduceMotion ? false : { opacity: 0, y: 26, rotate: index % 2 === 0 ? -1.5 : 1.5 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
-                whileHover={reduceMotion ? undefined : { y: -5, scale: 1.015, rotate: index % 2 === 0 ? -0.5 : 0.5 }}
-                whileTap={{ scale: 0.985 }}
-                animate={{
-                  opacity: isGathered ? 0.72 : 1,
-                  scale: isGathered ? 0.985 : 1,
-                  y: 0,
-                  rotate: 0
-                }}
-                transition={{ layout: { type: 'spring', stiffness: 260, damping: 24 }, duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : (index % 3) * 0.07 }}
-                className={`group relative min-h-[158px] overflow-hidden rounded-[22px] border p-5 text-left shadow-[0_8px_30px_rgba(15,23,42,0.045)] transition-shadow hover:shadow-[0_18px_42px_rgba(15,23,42,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 ${isGathered ? 'border-emerald-200 bg-white' : 'border-slate-200 bg-white'}`}
-              >
-                <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-slate-100/80 blur-2xl transition-colors group-hover:bg-sky-100" />
-                <div className="relative flex items-start justify-between gap-3">
-                  <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${toneStyles[fragment.tone]}`}>
-                    <Icon size={18} />
-                  </div>
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-bold tracking-[0.14em] ${isGathered ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                    {isGathered ? <><Check size={11} /> IN SHARED VIEW</> : fragment.source}
-                  </span>
-                </div>
-                <div className="relative mt-5">
-                  <h4 className={`text-[15px] font-bold tracking-tight ${isGathered ? 'text-slate-500' : 'text-slate-900'}`}>{fragment.title}</h4>
-                  <p className="mt-1.5 text-[12px] leading-[1.65] text-slate-500">{fragment.detail}</p>
-                </div>
-                <div className="relative mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="text-[10px] font-semibold text-slate-400">{isGathered ? 'Added to shared context' : 'Tap to bring into view'}</span>
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${isGathered ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500 group-hover:bg-slate-900 group-hover:text-white'}`}>
-                    {isGathered ? <Check size={13} /> : <ArrowDown size={13} />}
-                  </span>
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        <motion.div
-          layout
-          className="mt-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white/70 px-5 py-4 sm:flex-row sm:items-center"
-          animate={{ borderColor: allGathered ? '#A7F3D0' : '#E2E8F0' }}
-        >
-          <div>
-            <p className="text-[12px] font-bold text-slate-800">
-              {allGathered ? 'The fragments are now in one shared view.' : gatheredCount > 0 ? `${gatheredCount} fragment${gatheredCount === 1 ? '' : 's'} brought into focus.` : 'One workspace. Less context hunting.'}
-            </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-              This is an illustrative interaction about fragmented work — not a live product demo or a claim that EchoTech automatically connects these tools.
-            </p>
-          </div>
-          <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Noise → Clarity</span>
-        </motion.div>
       </div>
     </section>
   );
