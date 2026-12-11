@@ -1,11 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MessageSquare, Clock, FileText } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
 
-export const EchoNoteSection: React.FC = () => {
+export const EchoNoteSection: React.FC = () => {\n  const reduceMotion = useReducedMotion();
   return (
-    <section className="w-full min-h-[85vh] py-24 flex items-center bg-white relative overflow-hidden" id="echonote">
+    <section className="w-full py-16 sm:py-20 lg:py-24 flex items-center bg-white relative overflow-hidden" id="echonote">
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 xl:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
@@ -13,7 +13,7 @@ export const EchoNoteSection: React.FC = () => {
         <div className="flex flex-col items-start z-10 max-w-[560px]">
 
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="text-[12px] font-bold text-ocean-blue uppercase tracking-widest">Stage 1: Capture</span>
+            <span className="text-[12px] font-bold text-ocean-blue uppercase tracking-widest">Project & Work Management</span>
             <span className="px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider border border-emerald-200">
               Live Product
             </span>
@@ -28,7 +28,7 @@ export const EchoNoteSection: React.FC = () => {
           </h2>
 
           <p className="text-[18px] md:text-[20px] text-slate-500 font-medium leading-[1.6] mb-10">
-            Never lose the context of a conversation again. Capture meetings and voice discussions, and let our audio intelligence workspace transform your conversations into structured knowledge, actionable tasks, and a searchable timeline with data governance.
+            Plan projects, coordinate teams, manage tasks and dependencies, and track progress in one workspace. EchoNote is a project management platform; meeting intelligence can support project workflows by surfacing decisions, action items, and blockers.
           </p>
 
           <a
@@ -44,58 +44,58 @@ export const EchoNoteSection: React.FC = () => {
         </div>
 
         {/* Right: Massive UI Visualization (Ice Blue Theme) */}
-        <div className="relative w-full h-[600px] flex items-center justify-center">
+        <div className="relative w-full h-[390px] sm:h-[500px] lg:h-[600px] flex items-center justify-center mt-8 lg:mt-0">
 
           <div className="absolute inset-0 bg-ice-blue/40 rounded-full blur-[100px] z-0" />
 
           {/* Main App UI Mockup */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative w-full max-w-[650px] bg-white rounded-[40px] border border-mist-gray shadow-2xl overflow-hidden z-10 flex flex-col"
+            className="relative w-full max-w-[650px] bg-white rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-mist-gray shadow-2xl overflow-hidden z-10 flex flex-col"
           >
             {/* Header */}
-            <div className="h-20 border-b border-mist-gray flex items-center px-8 justify-between bg-cloud-gray/50">
+            <div className="h-14 sm:h-16 lg:h-20 border-b border-mist-gray flex items-center px-4 sm:px-6 lg:px-8 justify-between bg-cloud-gray/50">
                <div className="flex items-center gap-3">
                  <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
-                 <span className="text-[14px] font-bold text-slate-700">Recording...</span>
+                 <span className="text-[14px] font-bold text-slate-700">Website launch project</span>
                </div>
-               <span className="text-[14px] font-bold text-slate-400">45:12</span>
+               <span className="text-[14px] font-bold text-slate-400">Sprint 04</span>
             </div>
 
             {/* Content Area */}
-            <div className="p-8 flex flex-col gap-8 bg-white/50 backdrop-blur-md h-[450px]">
+            <div className="p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-6 lg:gap-8 bg-white/50 backdrop-blur-md min-h-[300px] sm:min-h-[360px] lg:h-[450px]">
 
               {/* Waveform Animation */}
-              <div className="flex items-end justify-center gap-1 h-24 mb-4">
-                {[...Array(40)].map((_, i) => (
+              <div className="flex items-end justify-center gap-0.5 sm:gap-1 h-16 sm:h-20 lg:h-24 mb-1 sm:mb-2">
+                {[...Array(24)].map((_, i) => (
                   <motion.div
                     key={i}
-                    animate={{ height: ["20%", `${Math.random() * 80 + 20}%`, "20%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.05 }}
-                    className="w-1.5 bg-ocean-blue rounded-full opacity-80"
+                    animate={reduceMotion ? { height: '35%' } : { height: ["20%", `${(i * 17) % 80 + 20}%`, "20%"] }}
+                    transition={{ duration: 1.5, repeat: reduceMotion ? 0 : Infinity, delay: i * 0.05 }}
+                    className="w-1 sm:w-1.5 bg-ocean-blue rounded-full opacity-80"
                   />
                 ))}
               </div>
 
               {/* Extraction Cards */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-mist-gray shadow-sm flex flex-col gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className="bg-white p-3 sm:p-4 lg:p-5 rounded-2xl border border-mist-gray shadow-sm flex flex-col gap-2 sm:gap-3">
                   <div className="flex items-center gap-2 text-ocean-blue">
                     <CheckCircle2 size={18} />
-                    <span className="text-[12px] font-bold uppercase tracking-wide">Task Extracted</span>
+                    <span className="text-[12px] font-bold uppercase tracking-wide">Task assigned</span>
                   </div>
-                  <span className="text-[14px] font-bold text-slate-800">Finalize Q3 Marketing Budget</span>
+                  <span className="text-[14px] font-bold text-slate-800">Prepare launch checklist</span>
                 </div>
 
-                <div className="bg-ice-blue p-5 rounded-2xl border border-sky-blue/30 shadow-sm flex flex-col gap-3">
+                <div className="bg-ice-blue p-3 sm:p-4 lg:p-5 rounded-2xl border border-sky-blue/30 shadow-sm flex flex-col gap-2 sm:gap-3">
                   <div className="flex items-center gap-2 text-ocean-blue">
                     <MessageSquare size={18} />
                     <span className="text-[12px] font-bold uppercase tracking-wide">Decision</span>
                   </div>
-                  <span className="text-[14px] font-bold text-slate-800">Pivot to enterprise sales.</span>
+                  <span className="text-[14px] font-bold text-slate-800">Design review due Friday</span>
                 </div>
               </div>
 
@@ -116,18 +116,18 @@ export const EchoNoteSection: React.FC = () => {
 
           {/* Floating Accents */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="absolute -right-4 top-20 bg-white p-4 rounded-2xl shadow-xl border border-mist-gray flex items-center gap-3 z-20"
+            className="hidden sm:flex absolute right-0 lg:-right-4 top-4 lg:top-20 bg-white p-3 sm:p-4 rounded-2xl shadow-xl border border-mist-gray items-center gap-3 z-20"
           >
             <div className="w-10 h-10 rounded-full bg-ice-blue flex items-center justify-center">
               <FileText size={18} className="text-ocean-blue" />
             </div>
             <div className="flex flex-col">
-               <span className="text-[13px] font-bold text-slate-800">Summary Ready</span>
-               <span className="text-[11px] text-slate-500">Sent to Notion</span>
+               <span className="text-[13px] font-bold text-slate-800">Milestone updated</span>
+               <span className="text-[11px] text-slate-500">Team workspace</span>
             </div>
           </motion.div>
 
