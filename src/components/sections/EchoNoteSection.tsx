@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MessageSquare, Clock, FileText } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
 
-export const EchoNoteSection: React.FC = () => {\n  const reduceMotion = useReducedMotion();
+export const EchoNoteSection: React.FC = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="w-full py-16 sm:py-20 lg:py-24 flex items-center bg-white relative overflow-hidden" id="echonote">
 
