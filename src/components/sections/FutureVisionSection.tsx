@@ -1,89 +1,70 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/utils/analytics';
 
 export const FutureVisionSection: React.FC = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="w-full min-h-[90vh] flex flex-col items-center justify-center bg-black relative overflow-hidden pt-24 pb-24" id="vision">
-
-      {/* Deep Cinematic Background */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] max-w-[1000px] bg-gradient-to-r from-ocean-blue/30 via-violet/20 to-ocean-blue/30 rounded-full blur-[120px] opacity-60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_20%,_black_80%)]" />
-
-        {/* Animated Particles/Stars */}
-        <div className="absolute inset-0 opacity-40">
-           {[...Array(30)].map((_, i) => (
-             <motion.div
-               key={i}
-               initial={{ opacity: Math.random(), scale: Math.random() * 0.5 + 0.5 }}
-               animate={{ opacity: [0.2, 0.8, 0.2], scale: [0.8, 1.2, 0.8] }}
-               transition={{ duration: Math.random() * 4 + 3, repeat: Infinity, ease: "easeInOut" }}
-               className="absolute w-1 h-1 bg-white rounded-full"
-               style={{ top: `${Math.random() * 100}%`, left: `${Math.random() * 100}%` }}
-             />
-           ))}
+    <section className="w-full min-h-[70vh] flex flex-col items-center justify-center bg-slate-950 relative overflow-hidden py-24 md:py-32" id="vision">
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[420px] max-w-[1000px] bg-gradient-to-r from-ocean-blue/25 via-violet/15 to-ocean-blue/25 rounded-full blur-[100px] opacity-70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_15%,_#020617_85%)]" />
+        <div className="absolute inset-0 opacity-30">
+          {Array.from({ length: 24 }, (_, index) => (
+            <motion.span
+              key={index}
+              initial={false}
+              animate={reduceMotion ? { opacity: 0.35 } : { opacity: [0.15, 0.65, 0.15], scale: [0.8, 1.15, 0.8] }}
+              transition={{ duration: 4 + (index % 4), repeat: reduceMotion ? 0 : Infinity, ease: 'easeInOut', delay: (index % 7) * 0.2 }}
+              className="absolute w-1 h-1 bg-white rounded-full"
+              style={{ top: `${(index * 37) % 100}%`, left: `${(index * 61) % 100}%` }}
+            />
+          ))}
         </div>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 xl:px-16 text-center z-10 w-full">
-
+      <div className="max-w-[1000px] mx-auto px-6 md:px-12 text-center z-10 w-full">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-14 max-w-[900px] mx-auto"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="mb-10 md:mb-12"
         >
-          <h2 className="text-[clamp(40px,5vw,72px)] font-bold text-white tracking-tight leading-[1.05] mb-8">
-            The future of work is <br className="hidden md:block" /> already here.
+          <span className="text-[11px] md:text-[12px] font-bold text-slate-400 uppercase tracking-widest block mb-5">Our vision</span>
+          <h2 className="text-[clamp(34px,5vw,68px)] font-bold text-white tracking-tight leading-[1.12] mb-7 text-balance">
+            To create a future where technology empowers humanity with greater control, limitless possibilities, and meaningful advancement.
           </h2>
-          <p className="text-[20px] md:text-[24px] text-slate-400 font-medium leading-[1.6] max-w-[700px] mx-auto">
-            Stop managing software. Start building your legacy. Join the ecosystem that amplifies your potential.
+          <p className="text-[16px] md:text-[19px] text-slate-400 font-medium leading-[1.7] max-w-[720px] mx-auto">
+            We believe progress should expand what people can do while keeping people meaningfully in control.
           </p>
         </motion.div>
 
-        {/* The Massive Interaction Area */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.8, type: "spring", stiffness: 100 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ delay: 0.12, duration: 0.65, type: 'spring', stiffness: 100 }}
           className="relative inline-block"
         >
-          {/* Glow Behind Button */}
-          <div className="absolute inset-0 bg-ocean-blue rounded-full blur-[40px] opacity-40 animate-pulse" />
-
+          <div className="absolute inset-0 bg-ocean-blue rounded-full blur-[32px] opacity-35" />
           <Link
             to="/contact"
             onClick={() => {
               trackEvent('cta_click', { cta: 'connect_future_vision', destination: '/contact' });
-              window.scrollTo(0,0);
+              window.scrollTo(0, 0);
             }}
-            className="group relative flex items-center justify-center gap-4 px-10 h-[64px] rounded-full bg-white text-slate-900 text-[18px] font-bold hover:scale-105 transition-all duration-300 shadow-[0_0_50px_rgba(255,255,255,0.2)]"
+            className="group relative flex items-center justify-center gap-3 px-7 sm:px-9 h-14 sm:h-16 rounded-full bg-white text-slate-900 text-[15px] sm:text-[17px] font-bold hover:scale-[1.03] transition-transform duration-300 shadow-[0_0_40px_rgba(255,255,255,0.16)]"
           >
             Connect with EchoTech
-            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-ocean-blue group-hover:text-white transition-colors">
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </div>
+            <span className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-ocean-blue group-hover:text-white transition-colors">
+              <ArrowRight size={17} />
+            </span>
           </Link>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-16 flex items-center justify-center gap-8 text-slate-400 font-medium text-[14px]"
-        >
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Live Product: EchoNote &middot; Ecosystem in Active Expansion
-          </span>
-        </motion.div>
-
       </div>
     </section>
   );
