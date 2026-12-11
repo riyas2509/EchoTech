@@ -30,7 +30,7 @@ export const HeroSection: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">Digital Headquarters</span>
-              <span className="text-[15px] font-bold text-slate-800 tracking-tight">EchoTech Ecosystem</span>
+              <span className="text-[15px] font-bold text-slate-800 tracking-tight">Human-Centric Technology</span>
             </div>
           </motion.div>
 
@@ -87,7 +87,7 @@ export const HeroSection: React.FC = () => {
               }}
               className="flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-white text-slate-900 text-[15px] font-bold border border-mist-gray hover:bg-cloud-gray transition-colors w-full sm:w-auto shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
             >
-              Explore Ecosystem
+              About EchoTech
               <ArrowRight size={16} />
             </Link>
           </motion.div>
@@ -134,8 +134,8 @@ export const HeroSection: React.FC = () => {
                 className="rounded-2xl bg-ice-blue/45 border border-sky-blue/30 p-3"
               >
                 <span className="block text-[10px] font-bold text-ocean-blue uppercase tracking-wide mb-1">Tasks</span>
-                <span className="text-[22px] font-bold text-slate-900">18</span>
-                <span className="block text-[11px] text-slate-500">Across 4 milestones</span>
+                <span className="text-[17px] font-bold text-slate-900">Task board</span>
+                <span className="block text-[11px] text-slate-500">Plan and assign work</span>
               </motion.div>
               <motion.div
                 initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -145,8 +145,8 @@ export const HeroSection: React.FC = () => {
                 className="rounded-2xl bg-slate-50 border border-slate-200 p-3"
               >
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Dependencies</span>
-                <span className="text-[22px] font-bold text-slate-900">03</span>
-                <span className="block text-[11px] text-slate-500">Need attention</span>
+                <span className="text-[17px] font-bold text-slate-900">Milestones</span>
+                <span className="block text-[11px] text-slate-500">Track delivery stages</span>
               </motion.div>
             </div>
           </div>
