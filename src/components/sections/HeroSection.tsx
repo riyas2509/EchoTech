@@ -4,7 +4,8 @@ import { ArrowRight, MessageSquare, GitPullRequest, Settings, CheckCircle2, Exte
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/utils/analytics';
 
-export const HeroSection: React.FC = () => {\n  const reduceMotion = useReducedMotion();
+export const HeroSection: React.FC = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="relative w-full min-h-[720px] lg:min-h-[780px] flex flex-col justify-center items-center bg-cotton-white overflow-hidden py-16 lg:py-24">
 
