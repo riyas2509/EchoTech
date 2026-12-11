@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink, FolderKanban, Users, Workflow, BarChart3 } from 'lucide-react';
+import { ExternalLink, FolderKanban, Users, Workflow, BarChart3 } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
 
 const capabilities = [
