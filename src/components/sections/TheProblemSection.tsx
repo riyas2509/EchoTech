@@ -17,11 +17,11 @@ const OrbitFragment = ({ fragment, progress, reduceMotion, mobile = false }: {
   reduceMotion: boolean;
   mobile?: boolean;
 }) => {
-  const x = useTransform(progress, [0, 0.28, 0.82, 1], [0, fragment.dx * 0.18, 0, 0]);
-  const y = useTransform(progress, [0, 0.28, 0.82, 1], [0, fragment.dy * 0.18, 0, 0]);
-  const rotate = useTransform(progress, [0, 0.35, 0.85, 1], [fragment.rotate, fragment.rotate * 1.5, 0, 0]);
-  const scale = useTransform(progress, [0, 0.45, 0.82, 1], [1, 1.04, 0.55, 0.35]);
-  const opacity = useTransform(progress, [0, 0.18, 0.68, 0.9, 1], [1, 0.92, 0.8, 0.18, 0]);
+  const x = useTransform(progress, [0, 0.16, 0.36, 0.54, 0.76, 1], [0, fragment.dx * 0.48, fragment.dx * 0.3, fragment.dx * 0.12, 0, 0]);
+  const y = useTransform(progress, [0, 0.16, 0.36, 0.54, 0.76, 1], [0, fragment.dy * 0.48, fragment.dy * 0.3, fragment.dy * 0.12, 0, 0]);
+  const rotate = useTransform(progress, [0, 0.18, 0.42, 0.58, 0.78, 1], [fragment.rotate, fragment.rotate * 2.1, fragment.rotate * 1.35, fragment.rotate * 0.7, 0, 0]);
+  const scale = useTransform(progress, [0, 0.18, 0.42, 0.58, 0.78, 1], [1, 1.09, 1.04, 0.92, 0.48, 0.34]);
+  const opacity = useTransform(progress, [0, 0.2, 0.48, 0.62, 0.8, 0.92, 1], [1, 1, 0.96, 0.82, 0.22, 0, 0]);
   const Icon = fragment.icon;
 
   return (
@@ -52,17 +52,17 @@ export const TheProblemSection: React.FC = () => {
     offset: ['start start', 'end end']
   });
 
-  const workspaceOpacity = useTransform(scrollYProgress, [0, 0.38, 0.72, 1], [0.18, 0.35, 1, 1]);
-  const workspaceScale = useTransform(scrollYProgress, [0, 0.55, 0.82, 1], [0.72, 0.78, 1, 1]);
-  const workspaceY = useTransform(scrollYProgress, [0, 0.65, 1], [34, 18, 0]);
-  const chaosOpacity = useTransform(scrollYProgress, [0, 0.7, 0.92, 1], [0.22, 0.3, 0.08, 0]);
+  const workspaceOpacity = useTransform(scrollYProgress, [0, 0.34, 0.48, 0.58, 0.76, 1], [0.12, 0.12, 0.16, 0.28, 1, 1]);
+  const workspaceScale = useTransform(scrollYProgress, [0, 0.42, 0.56, 0.72, 0.84, 1], [0.7, 0.74, 0.76, 1.06, 1, 1]);
+  const workspaceY = useTransform(scrollYProgress, [0, 0.56, 0.76, 1], [42, 30, -8, 0]);
+  const chaosOpacity = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.62, 0.82, 1], [0.38, 0.46, 0.42, 0.24, 0.04, 0]);
 
   return (
     <section
       id="fundamental-problem"
       ref={sectionRef}
       className="relative isolate w-full bg-[#F7F8FA]"
-      style={{ minHeight: reduceMotion ? undefined : '190vh' }}
+      style={{ minHeight: reduceMotion ? undefined : '155vh' }}
     >
       <div className="sticky top-0 flex min-h-screen items-center overflow-hidden py-16 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -160,7 +160,7 @@ export const TheProblemSection: React.FC = () => {
             style={reduceMotion ? undefined : { opacity: workspaceOpacity }}
             className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400"
           >
-            Scroll to bring the scattered pieces together
+            From scattered noise to shared clarity
           </motion.p>
         </div>
       </div>
