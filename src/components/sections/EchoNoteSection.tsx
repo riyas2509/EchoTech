@@ -8,7 +8,7 @@ export const EchoNoteSection: React.FC = () => {
   return (
     <section className="w-full py-16 sm:py-20 lg:py-24 flex items-center bg-white relative overflow-hidden" id="echonote">
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 xl:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 xl:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24 items-center">
 
         {/* Left: Product Narrative */}
         <div className="flex flex-col items-start z-10 max-w-[560px]">
@@ -45,7 +45,7 @@ export const EchoNoteSection: React.FC = () => {
         </div>
 
         {/* Right: Massive UI Visualization (Ice Blue Theme) */}
-        <div className="relative w-full h-[390px] sm:h-[500px] lg:h-[600px] flex items-center justify-center mt-8 lg:mt-0">
+        <div className="relative w-full h-[440px] sm:h-[500px] lg:h-[600px] flex items-center justify-center mt-8 lg:mt-0">
 
           <div className="absolute inset-0 bg-ice-blue/40 rounded-full blur-[100px] z-0" />
 
@@ -76,9 +76,8 @@ export const EchoNoteSection: React.FC = () => {
                   <span className="text-[10px] font-semibold text-slate-400">Illustrative view</span>
                 </div>
                 {[
-                  { label: 'Define project scope', status: 'Complete', progress: '100%' },
-                  { label: 'Review design', status: 'In progress', progress: '65%' },
-                  { label: 'Prepare release', status: 'Planned', progress: '12%' }
+                  { label: 'Plan work', status: 'Complete', progress: '100%' },
+                  { label: 'Track delivery', status: 'In progress', progress: '65%' }
                 ].map((milestone, index) => (
                   <motion.div
                     key={milestone.label}
@@ -86,10 +85,10 @@ export const EchoNoteSection: React.FC = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="rounded-xl border border-slate-100 bg-white p-3"
+                    className="rounded-xl border border-slate-100 bg-white p-2.5 sm:p-3"
                   >
                     <div className="flex items-center justify-between gap-3 mb-2">
-                      <span className="text-[12px] sm:text-[13px] font-semibold text-slate-700">{milestone.label}</span>
+                      <span className="text-[11px] sm:text-[13px] font-semibold text-slate-700">{milestone.label}</span>
                       <span className="text-[10px] font-semibold text-slate-400 shrink-0">{milestone.status}</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
@@ -106,13 +105,13 @@ export const EchoNoteSection: React.FC = () => {
               </div>
 
               {/* Extraction Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <div className="bg-white p-3 sm:p-4 lg:p-5 rounded-2xl border border-mist-gray shadow-sm flex flex-col gap-2 sm:gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:gap-4">
+                <div className="bg-white p-2.5 sm:p-4 lg:p-5 rounded-2xl border border-mist-gray shadow-sm flex flex-col gap-2 sm:gap-3">
                   <div className="flex items-center gap-2 text-ocean-blue">
                     <CheckCircle2 size={18} />
-                    <span className="text-[12px] font-bold uppercase tracking-wide">Task assigned</span>
+                    <span className="text-[10px] sm:text-[12px] font-bold uppercase tracking-wide">Task assigned</span>
                   </div>
-                  <span className="text-[14px] font-bold text-slate-800">Prepare launch checklist</span>
+                  <span className="text-[11px] sm:text-[14px] font-bold text-slate-800">Prepare launch checklist</span>
                 </div>
 
                 <div className="bg-ice-blue p-3 sm:p-4 lg:p-5 rounded-2xl border border-sky-blue/30 shadow-sm flex flex-col gap-2 sm:gap-3">
