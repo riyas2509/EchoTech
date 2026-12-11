@@ -5,7 +5,7 @@ import { Globe } from 'lucide-react';
 
 export const Footer: React.FC = () => (
   <footer className="w-full bg-white border-t border-slate-100 py-12 md:py-16">
-    <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
+    <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-2 md:grid-cols-6 gap-10 md:gap-8">
       <div className="col-span-2 md:col-span-2 flex flex-col items-start">
         <div className="flex flex-col items-start gap-4 mb-6">
           <img src="/assets/echotech-icon.png" alt="EchoTech" loading="lazy" width="109" height="56" className="h-10 md:h-14 w-auto object-contain" />
@@ -27,6 +27,13 @@ export const Footer: React.FC = () => (
         <Link to="/philosophy" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Philosophy</Link>
         <Link to="/engineering" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Research & Technology</Link>
         <Link to="/insights" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Insights</Link>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <h4 className="font-semibold text-slate-900 text-[14px] mb-2 tracking-wide uppercase">Legal</h4>
+        <Link to="/privacy" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Privacy</Link>
+        <Link to="/terms" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Terms</Link>
+        <Link to="/security" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Security</Link>
       </div>
 
       <div className="flex flex-col gap-4">
