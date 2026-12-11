@@ -6,7 +6,7 @@ const template = await readFile(join(dist, 'index.html'), 'utf8');
 const cleanTemplate = template
   .replace(/<meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"[^>]*\/?\s*>/gi, '')
   .replace(/<link\s+rel="canonical"[^>]*\/?\s*>/gi, '')
-  .replace(/<link\\s+rel="sitemap"[^>]*\\/?\\s*>/gi, '');
+  .replace(/<link\s+rel="sitemap"[^>]*\/?\s*>/gi, '');
 const site = 'https://echotechai.in';
 
 const pages = [
