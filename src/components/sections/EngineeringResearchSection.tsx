@@ -1,118 +1,48 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Server, Zap, Shield, Workflow } from 'lucide-react';
+import { BrainCircuit, Network, Bot, MonitorSmartphone, Handshake, Brain, FlaskConical } from 'lucide-react';
 
-export const EngineeringResearchSection: React.FC = () => {
-  return (
-    <section className="w-full pt-[100px] pb-16 md:py-24 bg-slate-900 text-white overflow-hidden" id="engineering">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 xl:px-16">
+const focusAreas = [
+  { title: 'Artificial Intelligence & Generative AI', description: 'Research and product applications of modern AI systems.', icon: BrainCircuit },
+  { title: 'Intelligent Software Systems', description: 'Software designed to make complex workflows more understandable and useful.', icon: Network },
+  { title: 'AI Agents & Automation', description: 'Agent-based systems and automation, developed with appropriate human oversight.', icon: Bot },
+  { title: 'Human-Computer Interaction', description: 'Interfaces and experiences shaped around real human needs and contexts.', icon: MonitorSmartphone },
+  { title: 'Human-AI Collaboration', description: 'Interaction models that combine human judgment with machine capabilities.', icon: Handshake },
+  { title: 'Cognitive Technologies', description: 'Technology that supports reasoning, learning, creativity, and problem-solving.', icon: Brain },
+  { title: 'Applied & Emerging Technology Research', description: 'Investigating new methods and opportunities before making product commitments.', icon: FlaskConical }
+];
 
-        <div className="text-center mb-12 max-w-[800px] mx-auto">
-          <h1 className="text-[clamp(32px,3.5vw,48px)] font-bold text-white tracking-tight leading-[1.1] mb-6">
-            Built for scale. Designed for speed.
-          </h1>
-          <p className="text-[18px] md:text-[20px] text-slate-400 font-medium leading-[1.6]">
-            EchoTech's architecture is focused on thoughtful design, efficient processing, and establishing scalable foundations for intelligence.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* Card 1: Efficient Processing */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-slate-800 rounded-3xl p-8 border border-slate-700 hover:border-sky-blue/50 transition-colors"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-sky-blue/10 border border-sky-blue/30 flex items-center justify-center mb-6">
-              <Zap size={24} className="text-sky-blue" />
-            </div>
-            <h3 className="text-[20px] font-bold text-white mb-3">Efficient Processing</h3>
-            <p className="text-[15px] font-medium text-slate-400 leading-relaxed mb-6">
-              Everyday tasks and immediate context parsing are designed to happen locally on your device, prioritizing speed and maximizing privacy.
-            </p>
-            <div className="flex flex-wrap gap-2 mt-auto">
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Local Architecture</span>
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Privacy First</span>
-            </div>
-          </motion.div>
-
-          {/* Card 2: Modular Systems */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="bg-slate-800 rounded-3xl p-8 border border-slate-700 hover:border-violet/50 transition-colors"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-violet/10 border border-violet/30 flex items-center justify-center mb-6">
-              <Workflow size={24} className="text-violet" />
-            </div>
-            <h3 className="text-[20px] font-bold text-white mb-3">Modular Systems</h3>
-            <p className="text-[15px] font-medium text-slate-400 leading-relaxed mb-6">
-              We don't rely on a single generic LLM. EchoTech is building intelligent routing to select the best model for logic, creativity, or speed.
-            </p>
-            <div className="flex flex-wrap gap-2 mt-auto">
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Intelligent Routing</span>
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Flexible Base</span>
-            </div>
-          </motion.div>
-
-          {/* Card 3: Scalable Foundations */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="bg-slate-800 rounded-3xl p-8 border border-slate-700 hover:border-emerald-green/50 transition-colors"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-emerald-green/10 border border-emerald-green/30 flex items-center justify-center mb-6">
-              <Shield size={24} className="text-emerald-green" />
-            </div>
-            <h3 className="text-[20px] font-bold text-white mb-3">Scalable Foundations</h3>
-            <p className="text-[15px] font-medium text-slate-400 leading-relaxed mb-6">
-              Complex graph queries and heavy workflow executions are designed to scale securely, establishing a reliable product foundation.
-            </p>
-            <div className="flex flex-wrap gap-2 mt-auto">
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Secure Architecture</span>
-              <span className="px-3 py-1 bg-slate-900 rounded-full text-[12px] font-bold text-slate-300">Reliable</span>
-            </div>
-          </motion.div>
-
-        </div>
-
-        {/* Connection Visual */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-12 flex justify-center items-center opacity-60"
-        >
-           <div className="h-24 w-[2px] bg-gradient-to-b from-slate-700 to-transparent relative">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-700" />
-           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="bg-slate-950 p-6 md:p-8 rounded-[32px] border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 max-w-[800px] mx-auto"
-        >
-           <div className="flex items-center gap-4">
-              <Server size={24} className="text-slate-400" />
-              <span className="text-[16px] font-bold text-white">EchoTech Distributed Core</span>
-           </div>
-           <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[14px] font-bold text-emerald-500 uppercase tracking-wide">Operational</span>
-           </div>
-        </motion.div>
-
+export const EngineeringResearchSection: React.FC = () => (
+  <section className="w-full pt-28 sm:pt-32 pb-16 md:pb-24 bg-slate-950 text-white overflow-hidden" id="engineering">
+    <div className="max-w-[1200px] mx-auto px-6 md:px-12 xl:px-16">
+      <div className="text-center mb-12 md:mb-16 max-w-[820px] mx-auto">
+        <span className="text-[11px] sm:text-[12px] font-bold text-sky-blue uppercase tracking-widest block mb-4">Research & technology</span>
+        <h1 className="text-[clamp(34px,4.5vw,58px)] font-bold tracking-tight leading-[1.1] mb-6">
+          Exploring technology with people at the centre.
+        </h1>
+        <p className="text-[16px] md:text-[19px] text-slate-300 font-medium leading-[1.7]">
+          These are EchoTech's technological specializations and research interests. They describe areas of focus, not a claim that every capability is currently shipped in a product.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {focusAreas.map(({ title, description, icon: Icon }, index) => (
+          <motion.article
+            key={title}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
+            className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7 hover:border-slate-700 transition-colors"
+          >
+            <div className="w-11 h-11 rounded-xl bg-slate-800 text-sky-blue flex items-center justify-center mb-5">
+              <Icon size={21} />
+            </div>
+            <h2 className="text-[17px] font-bold text-white mb-3">{title}</h2>
+            <p className="text-[13px] sm:text-[14px] text-slate-400 leading-[1.7]">{description}</p>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
