@@ -47,7 +47,7 @@ for (const page of pages) {
   ].map(([attr,key,value]) => '<meta ' + attr + '="' + escapeHtml(key) + '" content="' + escapeHtml(value) + '" />').join('\n    ');
   const head = '<title>' + escapeHtml(page.title) + '</title>\n    ' + meta + '\n    <link rel="canonical" href="' + canonical + '" />\n    <script type="application/ld+json">' + jsonLd + '</script>';
   const faq = page.faq ? '<section aria-labelledby="prerendered-faq-heading"><h2 id="prerendered-faq-heading">Frequently Asked Questions</h2>' + page.faq.map(([question,answer]) => '<article><h3>' + escapeHtml(question) + '</h3><p>' + escapeHtml(answer) + '</p></article>').join('') + '</section>' : '';\n  const content = '<main id="prerendered-content"><header><h1>' + escapeHtml(page.heading) + '</h1><p>' + escapeHtml(page.intro) + '</p></header><nav aria-label="Related pages"><ul>' + page.links.map(([href,label]) => '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a></li>').join('') + '</ul></nav>' + faq + '<p><a href="/">EchoTech home</a></p></main>';
-  let html = template.replace(/<title>[\s\S]*?<\/title>/i, head);
+  let html = cleanTemplate.replace(/<title>[\s\S]*?<\/title>/i, head);
   html = html.replace('<div id="root"></div>', '<div id="root">' + content + '</div>');
   const outDir = join(dist, page.path.replace(/^\//,''));
   await mkdir(outDir, { recursive: true });
