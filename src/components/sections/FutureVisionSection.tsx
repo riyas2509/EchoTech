@@ -25,12 +25,6 @@ export const FutureVisionSection: React.FC = () => {
   const horizonScale = useTransform(scrollYProgress, [0, 0.9], [0.72, 1.18]);
   const horizonOpacity = useTransform(scrollYProgress, [0, 0.35, 0.9], [0.28, 0.48, 0.78]);
 
-  const statements = [
-    { text: 'greater control.', className: 'text-[#E8C97A]' },
-    { text: 'limitless possibilities.', className: 'text-[#F7F3EA]' },
-    { text: 'meaningful advancement.', className: 'text-[#E8C97A]' },
-  ];
-
   return (
     <section
       ref={sectionRef}
