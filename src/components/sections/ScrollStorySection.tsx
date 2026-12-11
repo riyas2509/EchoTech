@@ -62,7 +62,7 @@ export const ScrollStorySection: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="how-work-moves" className="relative w-full bg-slate-950 text-white" style={{ minHeight: '320vh' }}>
-      <div className="sticky top-0 min-h-[100svh] flex items-center overflow-hidden py-12 sm:py-14">
+      <div className="sticky top-[64px] min-h-[calc(100svh-64px)] flex items-center overflow-hidden py-5 sm:py-8">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-32 -right-20 w-[420px] h-[420px] rounded-full bg-ocean-blue/10 blur-[110px]" />
           <div className="absolute -bottom-40 -left-20 w-[460px] h-[460px] rounded-full bg-violet/10 blur-[120px]" />
@@ -70,7 +70,7 @@ export const ScrollStorySection: React.FC = () => {
         </div>
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-[760px] mb-8 sm:mb-10">
+          <div className="max-w-[760px] mb-5 sm:mb-8">
             <span className="text-[10px] sm:text-[11px] font-bold text-sky-blue uppercase tracking-[0.2em]">Scroll to explore · EchoNote in context</span>
             <h2 className="text-[clamp(30px,4.3vw,54px)] font-bold tracking-tight leading-[1.08] mt-3 mb-3">
               Good work moves with clarity.
@@ -80,8 +80,8 @@ export const ScrollStorySection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-6 lg:gap-12 items-center">
-            <div className="flex flex-col gap-2 sm:gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-3 sm:gap-5 lg:gap-12 items-center">
+            <div className="hidden lg:flex flex-col gap-2 sm:gap-3">
               {chapters.map((chapter, index) => {
                 const Icon = chapter.icon;
                 const isActive = activeIndex === index;
@@ -110,11 +110,25 @@ export const ScrollStorySection: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative min-h-[320px] sm:min-h-[360px] lg:min-h-[430px] rounded-[24px] sm:rounded-[30px] border border-white/10 bg-slate-900/70 backdrop-blur-xl p-5 sm:p-8 lg:p-10 overflow-hidden">
+            <div className="lg:hidden flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x">
+              {chapters.map((chapter, index) => (
+                <button
+                  type="button"
+                  key={chapter.number}
+                  onClick={() => setSelectedChapter(index)}
+                  aria-pressed={activeIndex === index}
+                  className={`shrink-0 snap-start px-3.5 py-2.5 rounded-full border text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue ${activeIndex === index ? 'bg-white text-slate-950 border-white' : 'bg-white/5 text-slate-300 border-white/10'}`}
+                >
+                  {chapter.number} · {chapter.eyebrow}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative min-h-[300px] sm:min-h-[340px] lg:min-h-[430px] rounded-[24px] sm:rounded-[30px] border border-white/10 bg-slate-900/70 backdrop-blur-xl p-4 sm:p-6 lg:p-10 overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
                 <motion.div style={{ width: progressScale }} className="h-full bg-gradient-to-r from-sky-blue to-violet" />
               </div>
-              <div className="flex items-center justify-between gap-3 mb-7">
+              <div className="flex items-center justify-between gap-3 mb-4 sm:mb-4 sm:mb-7">
                 <span className="text-[10px] font-bold tracking-[0.18em] text-slate-500 uppercase">Project workflow / {active.number}</span>
                 <span className="inline-flex items-center gap-2 text-[10px] font-semibold text-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Illustrative experience
@@ -129,7 +143,7 @@ export const ScrollStorySection: React.FC = () => {
                   exit={reduceMotion ? undefined : { opacity: 0, y: -10, filter: 'blur(3px)' }}
                   transition={{ duration: reduceMotion ? 0 : 0.35, ease: 'easeOut' }}
                 >
-                  <div className="flex items-center gap-3 mb-5">
+                  <div className="flex items-center gap-3 mb-3 sm:mb-5">
                     <div className="w-11 h-11 rounded-2xl bg-sky-blue/10 border border-sky-blue/20 flex items-center justify-center text-sky-blue">
                       {React.createElement(active.icon, { size: 21 })}
                     </div>
@@ -154,8 +168,8 @@ export const ScrollStorySection: React.FC = () => {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="flex items-center justify-between mt-7 pt-5 border-t border-white/10">
-                <span className="text-[10px] text-slate-500">Select a chapter to inspect it</span>
+              <div className="flex items-center justify-between mt-4 sm:mt-7 pt-3 sm:pt-5 border-t border-white/10">
+                <span className="hidden sm:block text-[10px] text-slate-500">Select a chapter to inspect it</span>
                 <div className="flex gap-2">
                   <button type="button" disabled={activeIndex === 0} onClick={() => setSelectedChapter(Math.max(0, activeIndex - 1))} className="px-3 py-2 rounded-full border border-white/15 text-[11px] font-semibold text-slate-300 disabled:opacity-30 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue">Previous</button>
                   <button type="button" disabled={activeIndex === chapters.length - 1} onClick={() => setSelectedChapter(Math.min(chapters.length - 1, activeIndex + 1))} className="px-3 py-2 rounded-full bg-white text-slate-900 text-[11px] font-bold disabled:opacity-30 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue">Next chapter</button>
