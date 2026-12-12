@@ -4,7 +4,7 @@ import { FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { Globe } from 'lucide-react';
 
 export const Footer: React.FC = () => (
-  <footer className="w-full bg-white border-t border-slate-100 py-12 md:py-16">
+  <footer className="relative w-full bg-[#FCFCFD] border-t border-slate-100 py-12 md:py-16"><div className="absolute inset-x-0 top-0 h-[3px] brand-spectrum-rule" />
     <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-2 md:grid-cols-6 gap-10 md:gap-8">
       <div className="col-span-2 md:col-span-2 flex flex-col items-start">
         <div className="flex flex-col items-start gap-4 mb-6">
@@ -17,7 +17,7 @@ export const Footer: React.FC = () => (
 
       <div className="flex flex-col gap-4">
         <h4 className="font-semibold text-slate-900 text-[14px] mb-2 tracking-wide uppercase">Product</h4>
-        <Link to="/products" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">EchoNote</Link>
+        <Link to="/products" className="text-slate-500 hover:text-[#765BFF] text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">EchoNote</Link>
       </div>
 
       <div className="flex flex-col gap-4">
