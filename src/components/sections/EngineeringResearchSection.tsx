@@ -1,48 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { BrainCircuit, Network, Bot, MonitorSmartphone, Handshake, Brain, FlaskConical } from 'lucide-react';
-
-const focusAreas = [
-  { title: 'Artificial Intelligence & Generative AI', description: 'Research and product applications of modern AI systems.', icon: BrainCircuit },
-  { title: 'Intelligent Software Systems', description: 'Software designed to make complex workflows more understandable and useful.', icon: Network },
-  { title: 'AI Agents & Automation', description: 'Agent-based systems and automation, developed with appropriate human oversight.', icon: Bot },
-  { title: 'Human-Computer Interaction', description: 'Interfaces and experiences shaped around real human needs and contexts.', icon: MonitorSmartphone },
-  { title: 'Human-AI Collaboration', description: 'Interaction models that combine human judgment with machine capabilities.', icon: Handshake },
-  { title: 'Cognitive Technologies', description: 'Technology that supports reasoning, learning, creativity, and problem-solving.', icon: Brain },
-  { title: 'Applied & Emerging Technology Research', description: 'Investigating new methods and opportunities before making product commitments.', icon: FlaskConical }
-];
-
-export const EngineeringResearchSection: React.FC = () => (
-  <section className="w-full pt-28 sm:pt-32 pb-16 md:pb-24 bg-slate-950 text-white overflow-hidden" id="engineering">
-    <div className="max-w-[1200px] mx-auto px-6 md:px-12 xl:px-16">
-      <div className="text-center mb-12 md:mb-16 max-w-[820px] mx-auto">
-        <span className="text-[11px] sm:text-[12px] font-bold text-sky-blue uppercase tracking-widest block mb-4">Research & technology</span>
-        <h1 className="text-[clamp(34px,4.5vw,58px)] font-bold tracking-tight leading-[1.1] mb-6">
-          Exploring technology with people at the centre.
-        </h1>
-        <p className="text-[16px] md:text-[19px] text-slate-300 font-medium leading-[1.7]">
-          These are EchoTech's technological specializations and research interests. They describe areas of focus, not a claim that every capability is currently shipped in a product.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {focusAreas.map(({ title, description, icon: Icon }, index) => (
-          <motion.article
-            key={title}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
-            className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7 hover:border-slate-700 transition-colors"
-          >
-            <div className="w-11 h-11 rounded-xl bg-slate-800 text-sky-blue flex items-center justify-center mb-5">
-              <Icon size={21} />
-            </div>
-            <h2 className="text-[17px] font-bold text-white mb-3">{title}</h2>
-            <p className="text-[13px] sm:text-[14px] text-slate-400 leading-[1.7]">{description}</p>
-          </motion.article>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+import {motion,useReducedMotion} from 'framer-motion';
+import {BrainCircuit,Network,Bot,MonitorSmartphone,Handshake,Brain,FlaskConical,ArrowUpRight} from 'lucide-react';
+import {Link} from 'react-router-dom';
+const areas=[{title:'Artificial intelligence',description:'Exploring useful applications of modern AI and generative systems.',icon:BrainCircuit,tag:'01'},{title:'Intelligent software',description:'Designing software that makes complex work clearer and more manageable.',icon:Network,tag:'02'},{title:'Agents & automation',description:'Investigating agent-based systems with appropriate human oversight.',icon:Bot,tag:'03'},{title:'Human-computer interaction',description:'Shaping interfaces around real needs, contexts, and accessibility.',icon:MonitorSmartphone,tag:'04'},{title:'Human-AI collaboration',description:'Combining machine capability with human judgment and direction.',icon:Handshake,tag:'05'},{title:'Cognitive technologies',description:'Exploring tools that support reasoning, learning, creativity, and problem-solving.',icon:Brain,tag:'06'},{title:'Applied research',description:'Testing emerging methods and opportunities before product commitments.',icon:FlaskConical,tag:'07'}];
+export const EngineeringResearchSection:React.FC=()=>{const reduce=useReducedMotion();return <main className="w-full overflow-hidden bg-[#FCFCFD] text-[#17243A]" id="engineering">
+<section className="relative overflow-hidden bg-[#EAF6FC] px-6 pb-24 pt-32 sm:px-10 lg:px-16 lg:pb-32 lg:pt-40"><div className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(62,130,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(62,130,255,.06)_1px,transparent_1px)] [background-size:76px_76px]"/><div className="absolute -right-24 -top-40 h-[660px] w-[660px] rounded-full border border-[#5DA9FF]/25"/><div className="absolute right-[7%] top-10 h-[440px] w-[440px] rounded-full border border-[#8ED8FF]/50"/><div className="relative mx-auto max-w-[1280px]"><p className="text-[10px] font-bold uppercase tracking-[.3em] text-[#3E82FF]">Research / Areas of exploration</p><h1 className="mt-7 max-w-[960px] text-balance text-[clamp(44px,7vw,90px)] font-semibold leading-[.98] tracking-[-.065em]">Explore what technology can make <span className="text-[#3E82FF]">possible.</span></h1><p className="mt-9 max-w-[640px] text-[16px] leading-[1.85] text-[#5F7085] sm:text-[18px]">We investigate ideas at the intersection of intelligent systems and human experience — with the aim of turning useful understanding into meaningful products.</p></div></section>
+<section className="px-6 py-24 sm:px-10 lg:px-16 lg:py-32"><div className="mx-auto max-w-[1280px]"><div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#3E82FF]">Research landscape</p><h2 className="mt-4 text-[clamp(34px,4.5vw,58px)] font-semibold tracking-[-.055em]">Questions worth exploring.</h2></div><p className="max-w-[320px] text-[13px] leading-[1.8] text-[#8290A1]">Areas of interest, not a list of shipped features or claims of completed research.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{areas.map(({title,description,icon:Icon,tag},i)=><motion.article key={tag} initial={reduce?false:{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.5,delay:i*.04}} className="group relative flex min-h-[250px] flex-col rounded-[24px] border border-[#E3EAF1] bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#8ED8FF] hover:shadow-[0_18px_50px_rgba(62,130,255,.09)]"><div className="flex items-center justify-between"><span className="text-[10px] font-semibold tracking-[.2em] text-[#9BA9B9]">{tag} / 07</span><Icon size={22} strokeWidth={1.5} className="text-[#3E82FF] transition-transform group-hover:scale-110"/></div><div className="mt-auto"><h2 className="text-[21px] font-semibold tracking-[-.035em]">{title}</h2><p className="mt-3 max-w-[320px] text-[14px] leading-[1.8] text-[#718096]">{description}</p></div><div className="absolute bottom-0 left-7 right-7 h-px bg-[#E8EBF0] group-hover:bg-[#5DA9FF]"/></motion.article>)}</div></div></section>
+<section className="bg-[#17243A] px-6 py-20 text-white sm:px-10 lg:px-16"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#8ED8FF]">From exploration to application</p><h2 className="mt-4 max-w-[700px] text-[clamp(29px,4vw,48px)] font-semibold leading-[1.1] tracking-[-.045em]">Research is valuable when it helps people move forward.</h2></div><Link to="/products" className="inline-flex items-center gap-3 text-[13px] font-semibold text-white hover:text-[#8ED8FF]">See what we're building <ArrowUpRight size={17}/></Link></div></section>
+</main>};
