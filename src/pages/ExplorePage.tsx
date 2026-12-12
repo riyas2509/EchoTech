@@ -139,7 +139,7 @@ const ExplorePage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: .2 }}
                   transition={{ duration: .6, delay: index * .08 }}
-                  className="group flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#14213A] md:p-9"
+                  className="group brand-hover-card flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#14213A] md:p-9"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] tracking-[.25em] text-[#967B48]">{item.number} / 03</span>
