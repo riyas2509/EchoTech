@@ -31,7 +31,7 @@ export const TopNav: React.FC = () => {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 cursor-pointer group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#765BFF] focus-visible:ring-offset-2 p-1"
+          className="flex items-center gap-2.5 cursor-pointer group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2 p-1"
           onClick={() => window.scrollTo(0,0)}
         >
           <img
@@ -59,10 +59,10 @@ export const TopNav: React.FC = () => {
               key={link.label}
               to={link.path}
               onClick={() => window.scrollTo(0, 0)}
-              className={`relative text-[14px] font-bold transition-colors duration-200 group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 px-1 ${location.pathname === link.path ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}
+              className={`relative text-[14px] font-bold transition-colors duration-200 group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2 px-1 ${location.pathname === link.path ? 'text-slate-900' : 'text-slate-500 hover:text-[#101A30]'}`}
             >
               {link.label}
-              <span className={`absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[#168BFF] via-[#D94BC6] to-[#FFB443] transition-all duration-300 ${location.pathname === link.path ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
+              <span className={`absolute -bottom-1 left-0 h-[2px] bg-[#B99751] transition-all duration-300 ${location.pathname === link.path ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
             </Link>
           ))}
         </nav>
@@ -72,7 +72,7 @@ export const TopNav: React.FC = () => {
           <Link
             to="/explore"
             onClick={() => window.scrollTo(0, 0)}
-            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#168BFF] via-[#765BFF] to-[#FF934D] text-white text-[14px] font-bold hover:shadow-lg hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            className="px-6 py-2.5 rounded-full bg-[#101A30] text-white text-[14px] font-semibold border border-[#101A30] hover:bg-[#1D2B46] hover:border-[#B99751] hover:shadow-[0_5px_18px_rgba(16,26,48,.14)] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2"
           >
             About EchoTech
           </Link>
