@@ -48,9 +48,10 @@ export const TopNav: React.FC = () => {
         <nav className="hidden md:flex items-center gap-10">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'How It Works', path: '/how-it-works' },
+            { label: 'About', path: '/explore' },
+            { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
-            { label: 'Engineering', path: '/engineering' },
+            { label: 'Research', path: '/engineering' },
             { label: 'Insights', path: '/insights' },
             { label: 'Contact', path: '/contact' },
           ].map(link => (
@@ -73,7 +74,7 @@ export const TopNav: React.FC = () => {
             onClick={() => window.scrollTo(0, 0)}
             className="px-6 py-2.5 rounded-full bg-slate-900 text-white text-[14px] font-bold hover:bg-slate-800 hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
           >
-            Explore EchoTech
+            About EchoTech
           </Link>
         </div>
 
@@ -95,11 +96,11 @@ export const TopNav: React.FC = () => {
         <div id="mobile-navigation" className="md:hidden absolute top-[72px] left-0 w-full bg-white border-b border-mist-gray shadow-md flex flex-col py-4 px-6 z-40">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'How It Works', path: '/how-it-works' },
+            { label: 'About EchoTech', path: '/explore' },
+            { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
-            { label: 'Engineering', path: '/engineering' },
-            { label: 'Insights', path: '/insights' },
-            { label: 'Explore EchoTech', path: '/explore' }
+            { label: 'Research & technology', path: '/engineering' },
+            { label: 'Insights', path: '/insights' }
           ].map(link => (
             <Link
               key={link.label}
