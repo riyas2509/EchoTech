@@ -62,7 +62,7 @@ export const InsightsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.5 }}
-              className={`group flex flex-col ${insight.cardColor} border ${insight.borderColor} p-8 rounded-[28px] transition-colors duration-300`}
+              className={`group brand-hover-card flex flex-col ${insight.cardColor} border ${insight.borderColor} p-8 rounded-[28px]`}
             >
               <div className="mb-8">
                 <span className={`inline-block px-3 py-1 rounded-full text-[12px] font-bold tracking-widest uppercase ${insight.color}`}>
