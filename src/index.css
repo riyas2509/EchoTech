@@ -164,3 +164,42 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .brand-motion-card { transition: transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms ease, border-color 500ms ease; }
   .brand-motion-card:hover { transform: translateY(-5px); }
 }
+
+
+/* Shared EchoTech card interaction: quiet outline, gentle lift, single signal line. */
+.brand-hover-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #E3EAF1;
+  transition:
+    transform 420ms cubic-bezier(.22,1,.36,1),
+    border-color 320ms ease,
+    box-shadow 420ms cubic-bezier(.22,1,.36,1),
+    background-color 320ms ease;
+}
+.brand-hover-card::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 2px;
+  background: #5DA9FF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(.22,1,.36,1);
+}
+.brand-hover-card:hover {
+  transform: translateY(-4px);
+  border-color: #D7B6FF;
+  box-shadow: 0 16px 42px rgba(28, 43, 70, .075);
+}
+.brand-hover-card:hover::after { transform: scaleX(1); }
+.brand-hover-card:focus-within {
+  outline: 2px solid #8ED8FF;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-hover-card, .brand-hover-card::after { transition: none; }
+  .brand-hover-card:hover { transform: none; }
+}
