@@ -29,7 +29,7 @@ export const EngineeringPreviewSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ ...springConfig, delay: index * 0.07 }}
-              className="p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl flex flex-col"
+              className="brand-hover-card p-6 sm:p-8 bg-white border border-slate-200 rounded-2xl flex flex-col"
             >
               <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-6">
                 {card.icon}
