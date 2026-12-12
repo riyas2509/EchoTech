@@ -16,7 +16,7 @@ export const AboutPreviewSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={springConfig}
-          className="w-full bg-surface-glass backdrop-blur-xl border border-border-glass shadow-ambient rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 hover:shadow-ambient-hover transition-all group"
+          className="brand-hover-card w-full bg-surface-glass backdrop-blur-xl border border-border-glass shadow-ambient rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 group"
         >
           <div className="flex items-start gap-4 sm:gap-6">
             <div className="w-16 h-16 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-sm">
