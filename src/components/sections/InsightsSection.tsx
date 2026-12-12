@@ -1,8 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { trackEvent } from '@/utils/analytics';
 
 const insights = [
   {
@@ -54,16 +51,7 @@ export const InsightsSection: React.FC = () => {
             </p>
           </div>
 
-          <Link
-            to="/contact"
-            onClick={() => {
-              trackEvent('cta_click', { cta: 'discuss_perspectives_insights', destination: '/contact' });
-              window.scrollTo(0, 0);
-            }}
-            className="group flex items-center justify-center gap-2 h-[56px] px-8 font-bold text-slate-900 transition-all bg-white hover:bg-slate-50 rounded-full border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-          >
-            Start a Conversation <ArrowRight size={18} className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" />
-          </Link>
+
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -74,7 +62,7 @@ export const InsightsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.5 }}
-              className={`group flex flex-col ${insight.cardColor} border ${insight.borderColor} p-8 rounded-[32px] cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300`}
+              className={`group brand-hover-card flex flex-col ${insight.cardColor} border ${insight.borderColor} p-8 rounded-[28px]`}
             >
               <div className="mb-8">
                 <span className={`inline-block px-3 py-1 rounded-full text-[12px] font-bold tracking-widest uppercase ${insight.color}`}>
@@ -92,9 +80,8 @@ export const InsightsSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center gap-2 text-slate-900 font-bold text-[14px]">
-                  Read Essay
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                <div className="mt-8 border-t border-slate-900/10 pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+                  EchoTech perspective
                 </div>
               </div>
             </motion.div>

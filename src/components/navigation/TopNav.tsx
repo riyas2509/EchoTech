@@ -31,7 +31,7 @@ export const TopNav: React.FC = () => {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 cursor-pointer group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 p-1"
+          className="flex items-center gap-2.5 cursor-pointer group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2 p-1"
           onClick={() => window.scrollTo(0,0)}
         >
           <img
@@ -48,9 +48,10 @@ export const TopNav: React.FC = () => {
         <nav className="hidden md:flex items-center gap-10">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'How It Works', path: '/how-it-works' },
+            { label: 'About', path: '/about' },
+            { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
-            { label: 'Engineering', path: '/engineering' },
+            { label: 'Research', path: '/engineering' },
             { label: 'Insights', path: '/insights' },
             { label: 'Contact', path: '/contact' },
           ].map(link => (
@@ -58,10 +59,10 @@ export const TopNav: React.FC = () => {
               key={link.label}
               to={link.path}
               onClick={() => window.scrollTo(0, 0)}
-              className={`relative text-[14px] font-bold transition-colors duration-200 group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 px-1 ${location.pathname === link.path ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}
+              className={`relative text-[14px] font-bold transition-colors duration-200 group rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2 px-1 ${location.pathname === link.path ? 'text-slate-900' : 'text-slate-500 hover:text-[#101A30]'}`}
             >
               {link.label}
-              <span className={`absolute -bottom-1 left-0 h-[2px] bg-slate-900 transition-all duration-300 ${location.pathname === link.path ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
+              <span className={`absolute -bottom-1 left-0 h-[2px] bg-[#B99751] transition-all duration-300 ${location.pathname === link.path ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
             </Link>
           ))}
         </nav>
@@ -69,11 +70,11 @@ export const TopNav: React.FC = () => {
         {/* CTA */}
         <div className="hidden md:flex items-center">
           <Link
-            to="/explore"
+            to="/about"
             onClick={() => window.scrollTo(0, 0)}
-            className="px-6 py-2.5 rounded-full bg-slate-900 text-white text-[14px] font-bold hover:bg-slate-800 hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            className="px-6 py-2.5 rounded-full bg-[#101A30] text-white text-[14px] font-semibold border border-[#101A30] hover:bg-[#1D2B46] hover:border-[#B99751] hover:shadow-[0_5px_18px_rgba(16,26,48,.14)] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2"
           >
-            Explore EchoTech
+            About EchoTech
           </Link>
         </div>
 
@@ -82,6 +83,8 @@ export const TopNav: React.FC = () => {
           <button
             className="text-slate-900 font-medium rounded-md px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? 'Close' : 'Menu'}
           </button>
@@ -90,14 +93,14 @@ export const TopNav: React.FC = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-[72px] left-0 w-full bg-white border-b border-mist-gray shadow-md flex flex-col py-4 px-6 z-40">
+        <div id="mobile-navigation" className="md:hidden absolute top-[72px] left-0 w-full bg-white border-b border-mist-gray shadow-md flex flex-col py-4 px-6 z-40">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'How It Works', path: '/how-it-works' },
+            { label: 'About EchoTech', path: '/about' },
+            { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
-            { label: 'Engineering', path: '/engineering' },
-            { label: 'Insights', path: '/insights' },
-            { label: 'Explore EchoTech', path: '/explore' }
+            { label: 'Research & technology', path: '/engineering' },
+            { label: 'Insights', path: '/insights' }
           ].map(link => (
             <Link
               key={link.label}

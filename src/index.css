@@ -112,3 +112,94 @@
                 radial-gradient(circle at bottom right, #eef2ff 0%, transparent 40%);
   }
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* EchoTech spectrum system — the logo's signal progression, used as an accent rather than a page-wide wash. */
+:root {
+  --echo-blue: #168BFF;
+  --echo-cyan: #18C8F2;
+  --echo-violet: #765BFF;
+  --echo-magenta: #D94BC6;
+  --echo-coral: #FF765F;
+  --echo-amber: #FFB443;
+  --echo-spectrum: linear-gradient(100deg, var(--echo-blue) 0%, var(--echo-cyan) 19%, var(--echo-violet) 42%, var(--echo-magenta) 62%, var(--echo-coral) 81%, var(--echo-amber) 100%);
+}
+html { scroll-padding-top: 84px; }
+body { background: #FCFCFD; }
+::selection { color: #101827; background: #D8F2FF; }
+.brand-spectrum-text {
+  background: var(--echo-spectrum);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.brand-spectrum-rule { background: var(--echo-spectrum); }
+.brand-spectrum-glow {
+  background: radial-gradient(circle at 18% 50%, rgba(22,139,255,.15), transparent 27%),
+              radial-gradient(circle at 38% 50%, rgba(24,200,242,.13), transparent 25%),
+              radial-gradient(circle at 58% 50%, rgba(118,91,255,.14), transparent 25%),
+              radial-gradient(circle at 78% 50%, rgba(217,75,198,.13), transparent 24%),
+              radial-gradient(circle at 96% 50%, rgba(255,180,67,.13), transparent 22%);
+}
+.brand-spectrum-border { border-image: var(--echo-spectrum) 1; }
+a, button { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .brand-motion-card { transition: transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms ease, border-color 500ms ease; }
+  .brand-motion-card:hover { transform: translateY(-5px); }
+}
+
+
+/* Shared EchoTech card interaction: quiet outline, gentle lift, single signal line. */
+.brand-hover-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #E3EAF1;
+  transition:
+    transform 420ms cubic-bezier(.22,1,.36,1),
+    border-color 320ms ease,
+    box-shadow 420ms cubic-bezier(.22,1,.36,1),
+    background-color 320ms ease;
+}
+.brand-hover-card::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 2px;
+  background: #5DA9FF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(.22,1,.36,1);
+}
+.brand-hover-card:hover {
+  transform: translateY(-4px);
+  border-color: #D7B6FF;
+  box-shadow: 0 16px 42px rgba(28, 43, 70, .075);
+}
+.brand-hover-card:hover::after { transform: scaleX(1); }
+.brand-hover-card:focus-within {
+  outline: 2px solid #8ED8FF;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-hover-card, .brand-hover-card::after { transition: none; }
+  .brand-hover-card:hover { transform: none; }
+}

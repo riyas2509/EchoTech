@@ -12,121 +12,107 @@ interface SEOProps {
   faq?: FAQItem[];
 }
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://echotechai.in').replace(/\/$/, '');
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
 export const SEO: React.FC<SEOProps> = ({ title, description, faq }) => {
   const location = useLocation();
 
   useEffect(() => {
-    // 1. Update Title
+    const canonicalUrl = `${SITE_URL}${location.pathname === '/' ? '/' : location.pathname}`;
     document.title = title;
 
-    // Helper to safely update or create meta tags
-    const updateMetaTag = (selector: string, nameAttr: string, valueAttr: string, content: string) => {
-      let element = document.querySelector(selector);
+    const updateMeta = (selector: string, attribute: string, key: string, content: string) => {
+      let element = document.querySelector<HTMLMetaElement>(selector);
       if (!element) {
         element = document.createElement('meta');
-        element.setAttribute(nameAttr, valueAttr);
+        element.setAttribute(attribute, key);
         document.head.appendChild(element);
       }
-      element.setAttribute('content', content);
+      element.content = content;
     };
 
-    // 2. Standard Meta Description
-    updateMetaTag('meta[name="description"]', 'name', 'description', description);
+    updateMeta('meta[name="description"]', 'name', 'description', description);
+    updateMeta('meta[name="robots"]', 'name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    updateMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    updateMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    updateMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+    updateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'EchoTech');
+    updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    updateMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
+    updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-    // 3. Open Graph Tags
-    updateMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
-    updateMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
-    updateMetaTag('meta[property="og:image"]', 'property', 'og:image', 'https://echotechai.in/assets/echotech-icon.png');
-    updateMetaTag('meta[property="og:type"]', 'property', 'og:type', 'website');
-    updateMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'EchoTech');
-
-    const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://echotechai.in').replace(/\/$/, '');
-    const canonicalUrl = location.pathname === '/' ? `${siteUrl}/` : `${siteUrl}${location.pathname}`;
-    updateMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-
-    // 4. Twitter Cards
-    updateMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
-    updateMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
-    updateMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-    updateMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', 'https://echotechai.in/assets/echotech-icon.png');
-
-    // 5. Canonical Link
-    let linkCanonical = document.querySelector('link[rel="canonical"]');
-    if (!linkCanonical) {
-      linkCanonical = document.createElement('link');
-      linkCanonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(linkCanonical);
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
     }
-    linkCanonical.setAttribute('href', canonicalUrl);
+    canonical.href = canonicalUrl;
 
-    // 6. JSON-LD Structured Data: Organization, WebSite, WebPage, and optional FAQPage
-    const graphItems: Record<string, unknown>[] = [
+    const graph: Record<string, unknown>[] = [
       {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        "name": "EchoTech",
-        "url": `${siteUrl}/`,
-        "logo": `${siteUrl}/assets/echotech-icon.png`,
-        "description": "EchoTech is a technology company building an interconnected ecosystem of human-centered intelligent software designed to reduce cognitive load and bridge the gap between thinking and doing.",
-        "sameAs": [
-          "https://www.linkedin.com/in/riya-shah-335056290/",
-          "https://github.com/riyas2509"
-        ]
+        '@type': 'Organization',
+        '@id': ORGANIZATION_ID,
+        name: 'EchoTech',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/assets/echotech-icon.png`,
+        description: 'EchoTech is a human-centric technology company. Its mission is to research, design, and develop technologies and products that empower individuals, enhance human capabilities, simplify complex challenges, and contribute to meaningful human advancement.',
+        email: 'riya@echotechai.in',
+        slogan: 'Technology should empower humanity, not diminish human agency.'
       },
       {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        "url": `${siteUrl}/`,
-        "name": "EchoTech",
-        "description": "Intelligent, human-centered software ecosystem.",
-        "publisher": {
-          "@id": `${siteUrl}/#organization`
-        }
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: `${SITE_URL}/`,
+        name: 'EchoTech',
+        inLanguage: 'en',
+        publisher: { '@id': ORGANIZATION_ID }
       },
       {
-        "@type": "WebPage",
-        "@id": `${canonicalUrl}#webpage`,
-        "url": canonicalUrl,
-        "name": title,
-        "description": description,
-        "isPartOf": {
-          "@id": `${siteUrl}/#website`
-        },
-        "about": {
-          "@id": `${siteUrl}/#organization`
-        }
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORGANIZATION_ID }
       }
     ];
 
-    if (faq && faq.length > 0) {
-      graphItems.push({
-        "@type": "FAQPage",
-        "@id": `${canonicalUrl}#faq`,
-        "mainEntity": faq.map(item => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.answer
-          }
+    if (location.pathname === '/products') {
+      graph.push({
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE_URL}/products#echonote`,
+        name: 'EchoNote',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        description: 'EchoNote is EchoTech’s project management platform, designed to help teams plan projects, manage tasks and dependencies, collaborate, track progress, and improve work visibility.',
+        publisher: { '@id': ORGANIZATION_ID },
+        url: 'https://echonote-25.vercel.app/'
+      });
+    }
+
+    if (faq?.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        mainEntity: faq.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer }
         }))
       });
     }
 
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@graph": graphItems
-    };
-
-    let scriptTag = document.querySelector('script[data-schema="echotech-ldjson"]');
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.setAttribute('type', 'application/ld+json');
-      scriptTag.setAttribute('data-schema', 'echotech-ldjson');
-      document.head.appendChild(scriptTag);
-    }
-    scriptTag.textContent = JSON.stringify(structuredData);
-
+    const script = document.querySelector<HTMLScriptElement>('script[data-schema="echotech-ldjson"]') || document.createElement('script');
+    script.type = 'application/ld+json';
+    script.dataset.schema = 'echotech-ldjson';
+    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    if (!script.isConnected) document.head.appendChild(script);
   }, [title, description, location.pathname, faq]);
 
   return null;

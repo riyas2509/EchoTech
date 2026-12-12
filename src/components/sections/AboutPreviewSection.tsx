@@ -16,15 +16,15 @@ export const AboutPreviewSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={springConfig}
-          className="w-full bg-surface-glass backdrop-blur-xl border border-border-glass shadow-ambient rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 hover:shadow-ambient-hover transition-all group"
+          className="brand-hover-card w-full bg-surface-glass backdrop-blur-xl border border-border-glass shadow-ambient rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 group"
         >
-          <div className="flex items-center gap-6">
+          <div className="flex items-start gap-4 sm:gap-6">
             <div className="w-16 h-16 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-sm">
               <Compass className="text-slate-700" size={32} strokeWidth={1.5} />
             </div>
             <div>
               <h3 className="text-2xl font-bold text-slate-900 tracking-tight mb-2">Our Philosophy</h3>
-              <p className="text-slate-500 font-medium max-w-lg">We believe technology should amplify human intelligence, not replace it. Explore how we build to reduce cognitive load and preserve human judgment.</p>
+              <p className="text-slate-500 font-medium max-w-lg">Our core belief is simple: technology should empower humanity, not diminish human agency. Explore the principles behind our work.</p>
             </div>
           </div>
 

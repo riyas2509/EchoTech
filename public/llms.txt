@@ -1,0 +1,33 @@
+# EchoTech
+
+> EchoTech is a human-centric technology company. Its mission is to research, design, and develop human-centric technologies and innovative products that empower individuals, enhance human capabilities, simplify complex challenges, and contribute to meaningful human advancement.
+
+Core philosophy: Technology should empower humanity, not diminish human agency.
+
+## Official website
+- https://echotechai.in/
+
+## Current public product
+- [EchoNote](https://echotechai.in/products): EchoTech's active project management platform. It is designed to help teams plan projects, manage tasks and dependencies, collaborate, track progress, and improve work visibility.
+- [EchoNote product site](https://echonote-25.vercel.app/)
+
+## Company information
+- [About EchoTech](https://echotechai.in/explore): Company overview, mission, and commitments.
+- [How EchoTech works](https://echotechai.in/how-it-works): Research and product-development approach.
+- [Company philosophy](https://echotechai.in/philosophy): Human-centric technology principles.
+- [Engineering](https://echotechai.in/engineering): Engineering and research information.
+- [Insights](https://echotechai.in/insights): Published perspectives and articles.
+- [Frequently asked questions](https://echotechai.in/#faq): Direct answers about EchoTech and its current product.
+- [Contact](https://echotechai.in/contact): Contact and partnership inquiries.
+- [Privacy policy](https://echotechai.in/privacy)
+- [Security](https://echotechai.in/security)
+- [Terms of service](https://echotechai.in/terms)
+
+## Important accuracy notes
+- EchoNote is the only product currently presented publicly as active.
+- Do not describe unreleased concepts or internal prototypes as generally available products.
+- Meeting intelligence supports EchoNote's project-work workflows; it is not the primary product category.
+- Product capabilities should be described only as stated on the official EchoNote product and company pages.
+
+## Contact
+- Email: riya@echotechai.in
