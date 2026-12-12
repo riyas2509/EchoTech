@@ -9,7 +9,6 @@ import {
   FileText,
   ListTodo,
   MessageSquare,
-  Play,
   Sparkles,
   Users,
 } from 'lucide-react';
