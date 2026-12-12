@@ -14,6 +14,7 @@ export const FutureVisionSection:React.FC=()=>{
  const y2=useTransform(scrollYProgress,[.28,.45,.62],[24,0,-16]);
  const y3=useTransform(scrollYProgress,[.56,.73],[24,0]);
  const ring=useTransform(scrollYProgress,[0,.8],[.55,1.25]);
+ const coreScale=useTransform(scrollYProgress,[0,.8],[.5,1.4]);
  const glow=useTransform(scrollYProgress,[0,.35,.8,1],[.12,.25,.6,.48]);
  const beam=useTransform(scrollYProgress,[.08,.78],['8%','100%']);
  return <section ref={ref} id="vision" aria-labelledby="vision-heading" className="relative w-full overflow-clip bg-[#F4F5F7] text-[#17243A]">
@@ -23,7 +24,7 @@ export const FutureVisionSection:React.FC=()=>{
     {!reduce&&<div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
      <motion.div style={{scale:ring,opacity:glow}} className="absolute left-[72%] top-1/2 h-[min(72vh,700px)] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#5DA9FF]/40"/>
      <motion.div style={{scale:ring,opacity:glow}} className="absolute left-[72%] top-1/2 h-[min(52vh,500px)] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#3E82FF]/25"/>
-     <motion.div style={{scale:useTransform(scrollYProgress,[0,.8],[.5,1.4]),opacity:glow}} className="absolute left-[72%] top-1/2 h-[min(30vh,280px)] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8ED8FF]/50 blur-[75px]"/>
+     <motion.div style={{scale:coreScale,opacity:glow}} className="absolute left-[72%] top-1/2 h-[min(30vh,280px)] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8ED8FF]/50 blur-[75px]"/>
      <div className="absolute left-[49%] top-1/2 h-px w-[42%] bg-gradient-to-r from-transparent via-[#5DA9FF]/30 to-transparent"/><motion.div style={{width:beam}} className="absolute left-[49%] top-1/2 h-[2px] bg-gradient-to-r from-[#8ED8FF] via-[#5DA9FF] to-transparent"/>
      <div className="absolute left-[72%] top-1/2 h-[min(34vh,330px)] w-[min(34vh,330px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80"/>
      <div className="absolute left-[72%] top-1/2 h-[min(18vh,170px)] w-[min(18vh,170px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#3E82FF]/35 bg-white/35 backdrop-blur-sm"/>
