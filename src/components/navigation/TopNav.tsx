@@ -48,7 +48,7 @@ export const TopNav: React.FC = () => {
         <nav className="hidden md:flex items-center gap-10">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'About', path: '/explore' },
+            { label: 'About', path: '/about' },
             { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
             { label: 'Research', path: '/engineering' },
@@ -70,7 +70,7 @@ export const TopNav: React.FC = () => {
         {/* CTA */}
         <div className="hidden md:flex items-center">
           <Link
-            to="/explore"
+            to="/about"
             onClick={() => window.scrollTo(0, 0)}
             className="px-6 py-2.5 rounded-full bg-[#101A30] text-white text-[14px] font-semibold border border-[#101A30] hover:bg-[#1D2B46] hover:border-[#B99751] hover:shadow-[0_5px_18px_rgba(16,26,48,.14)] transition-all duration-200 block outline-none focus-visible:ring-2 focus-visible:ring-[#B99751] focus-visible:ring-offset-2"
           >
@@ -96,7 +96,7 @@ export const TopNav: React.FC = () => {
         <div id="mobile-navigation" className="md:hidden absolute top-[72px] left-0 w-full bg-white border-b border-mist-gray shadow-md flex flex-col py-4 px-6 z-40">
           {[
             { label: 'Products', path: '/products' },
-            { label: 'About EchoTech', path: '/explore' },
+            { label: 'About EchoTech', path: '/about' },
             { label: 'Our approach', path: '/how-it-works' },
             { label: 'Philosophy', path: '/philosophy' },
             { label: 'Research & technology', path: '/engineering' },
