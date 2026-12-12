@@ -21,11 +21,11 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="flex flex-col gap-4">
-        <h4 className="font-semibold text-slate-900 text-[14px] mb-2 tracking-wide uppercase">Company</h4>
+        <h4 className="font-semibold text-slate-900 text-[14px] mb-2 tracking-wide uppercase">Explore</h4>
         <Link to="/explore" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">About EchoTech</Link>
-        <Link to="/how-it-works" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">How We Work</Link>
+        <Link to="/how-it-works" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Our approach</Link>
         <Link to="/philosophy" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Philosophy</Link>
-        <Link to="/engineering" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Research & Technology</Link>
+        <Link to="/engineering" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Research & technology</Link>
         <Link to="/insights" className="text-slate-500 hover:text-slate-900 text-[14px] transition-colors rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">Insights</Link>
       </div>
 
