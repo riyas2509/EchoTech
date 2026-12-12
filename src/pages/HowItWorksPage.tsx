@@ -40,7 +40,7 @@ const HowItWorksPage: React.FC = () => {
     <p className="mt-8 max-w-[800px] text-[12px] leading-relaxed text-[#8996A7]">This describes EchoTech's intended research and development discipline. The stages and depth of work vary by product and opportunity; it is not a claim that every idea follows a fixed process.</p>
    </div>
   </section>
-  <section className="bg-[#E8EBF0] px-6 py-20 sm:px-10 lg:px-16"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#3E82FF]">The standard</p><h2 className="mt-4 max-w-[700px] text-[clamp(28px,4vw,48px)] font-semibold leading-[1.12] tracking-[-.045em]">The next step should be earned by the evidence.</h2></div><Link to="/research" className="inline-flex items-center gap-3 text-[13px] font-semibold text-[#245DB5]">Explore research <ArrowUpRight size={17}/></Link></div></section>
+  <section className="bg-[#E8EBF0] px-6 py-20 sm:px-10 lg:px-16"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#3E82FF]">The standard</p><h2 className="mt-4 max-w-[700px] text-[clamp(28px,4vw,48px)] font-semibold leading-[1.12] tracking-[-.045em]">The next step should be earned by the evidence.</h2></div><Link to="/engineering" className="inline-flex items-center gap-3 text-[13px] font-semibold text-[#245DB5]">Explore research <ArrowUpRight size={17}/></Link></div></section>
  </main>;
 };
 export default HowItWorksPage;
