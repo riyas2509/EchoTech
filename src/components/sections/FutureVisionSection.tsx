@@ -25,6 +25,13 @@ export const FutureVisionSection: React.FC = () => {
   const outerFrameScale = useTransform(scrollYProgress, [0, 0.72], [0.82, 1.08]);
   const lightOpacity = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0.12, 0.24, 0.52, 0.36]);
   const lineProgress = useTransform(scrollYProgress, [0.08, 0.72], ['12%', '88%']);
+  const leftPanelX = useTransform(scrollYProgress, [0, 0.72], [0, '-48%']);
+  const rightPanelX = useTransform(scrollYProgress, [0, 0.72], [0, '48%']);
+  const leftPanelRotate = useTransform(scrollYProgress, [0, 0.72], [0, -24]);
+  const rightPanelRotate = useTransform(scrollYProgress, [0, 0.72], [0, 24]);
+  const panelOpacity = useTransform(scrollYProgress, [0, 0.72], [0.92, 0.34]);
+  const revealScale = useTransform(scrollYProgress, [0, 0.72], [0.35, 1.25]);
+  const revealFrameScale = useTransform(scrollYProgress, [0, 0.72], [0.12, 1]);
 
   return (
     <section
@@ -49,21 +56,21 @@ export const FutureVisionSection: React.FC = () => {
               />
               <div className="absolute left-[68%] top-1/2 h-[min(56vh,520px)] aspect-[0.78] -translate-x-1/2 -translate-y-1/2" style={{ perspective: "1200px" }}>
                 <motion.div
-                  style={{ x: useTransform(scrollYProgress, [0, 0.72], [0, "-48%"]), rotateY: useTransform(scrollYProgress, [0, 0.72], [0, -24]), opacity: useTransform(scrollYProgress, [0, 0.72], [0.92, 0.34]) }}
+                  style={{ x: leftPanelX, rotateY: leftPanelRotate, opacity: panelOpacity }}
                   className="absolute inset-y-0 left-0 w-1/2 origin-left border border-white/20 bg-gradient-to-br from-[#172541]/95 via-[#101C35]/90 to-[#0A1328]/95 shadow-[18px_0_50px_rgba(0,0,0,.25)]"
                 >
                   <div className="absolute inset-[10%] border border-[#E8C97A]/20" />
                   <div className="absolute right-[12%] top-1/2 h-12 w-px -translate-y-1/2 bg-[#E8C97A]/60" />
                 </motion.div>
                 <motion.div
-                  style={{ x: useTransform(scrollYProgress, [0, 0.72], [0, "48%"]), rotateY: useTransform(scrollYProgress, [0, 0.72], [0, 24]), opacity: useTransform(scrollYProgress, [0, 0.72], [0.92, 0.34]) }}
+                  style={{ x: rightPanelX, rotateY: rightPanelRotate, opacity: panelOpacity }}
                   className="absolute inset-y-0 right-0 w-1/2 origin-right border border-white/20 bg-gradient-to-bl from-[#172541]/95 via-[#101C35]/90 to-[#0A1328]/95 shadow-[-18px_0_50px_rgba(0,0,0,.25)]"
                 >
                   <div className="absolute inset-[10%] border border-[#E8C97A]/20" />
                   <div className="absolute left-[12%] top-1/2 h-12 w-px -translate-y-1/2 bg-[#E8C97A]/60" />
                 </motion.div>
-                <motion.div style={{ opacity: lightOpacity, scale: useTransform(scrollYProgress, [0, 0.72], [0.35, 1.25]) }} className="absolute inset-[12%] -z-10 bg-[radial-gradient(ellipse_at_center,rgba(232,201,122,.32)_0%,rgba(110,139,185,.13)_38%,transparent_72%)] blur-2xl" />
-                <motion.div style={{ scaleX: useTransform(scrollYProgress, [0, 0.72], [0.12, 1]), opacity: lightOpacity }} className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 border border-[#E8C97A]/35" />
+                <motion.div style={{ opacity: lightOpacity, scale: revealScale }} className="absolute inset-[12%] -z-10 bg-[radial-gradient(ellipse_at_center,rgba(232,201,122,.32)_0%,rgba(110,139,185,.13)_38%,transparent_72%)] blur-2xl" />
+                <motion.div style={{ scaleX: revealFrameScale, opacity: lightOpacity }} className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 border border-[#E8C97A]/35" />
                 <div className="absolute left-1/2 top-1/2 h-[52%] w-[52%] -translate-x-1/2 -translate-y-1/2 border border-white/15" />
               </div>
               <motion.div style={{ opacity: lightOpacity, scale: apertureScale }} className="absolute left-[68%] top-1/2 h-[26vh] w-[26vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8C97A]/12 blur-[90px]" />
