@@ -45,21 +45,28 @@ export const FutureVisionSection: React.FC = () => {
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
               <motion.div
                 style={{ scale: outerFrameScale, opacity: lightOpacity }}
-                className="absolute left-[68%] top-1/2 h-[min(72vh,680px)] aspect-[0.76] -translate-x-1/2 -translate-y-1/2 border border-[#E8C97A]/35"
+                className="absolute left-[68%] top-1/2 h-[min(76vh,720px)] aspect-[0.9] -translate-x-1/2 -translate-y-1/2 rounded-[48%] border border-[#E8C97A]/20"
               />
-              <motion.div
-                style={{ scale: apertureScale }}
-                className="absolute left-[68%] top-1/2 h-[min(56vh,520px)] aspect-[0.76] -translate-x-1/2 -translate-y-1/2 border border-white/20"
-              >
-                <div className="absolute inset-[9%] border border-[#E8C97A]/25" />
-                <div className="absolute inset-[20%] border border-white/10" />
-                <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#E8C97A]/60 to-transparent" />
-                <div className="absolute left-1/2 top-1/2 h-[38%] w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-[#E8C97A]/45 to-transparent" />
-              </motion.div>
-              <motion.div
-                style={{ opacity: lightOpacity, scale: apertureScale }}
-                className="absolute left-[68%] top-1/2 h-[20vh] w-[20vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8C97A]/10 blur-[80px]"
-              />
+              <div className="absolute left-[68%] top-1/2 h-[min(56vh,520px)] aspect-[0.78] -translate-x-1/2 -translate-y-1/2" style={{ perspective: "1200px" }}>
+                <motion.div
+                  style={{ x: useTransform(scrollYProgress, [0, 0.72], [0, "-48%"]), rotateY: useTransform(scrollYProgress, [0, 0.72], [0, -24]), opacity: useTransform(scrollYProgress, [0, 0.72], [0.92, 0.34]) }}
+                  className="absolute inset-y-0 left-0 w-1/2 origin-left border border-white/20 bg-gradient-to-br from-[#172541]/95 via-[#101C35]/90 to-[#0A1328]/95 shadow-[18px_0_50px_rgba(0,0,0,.25)]"
+                >
+                  <div className="absolute inset-[10%] border border-[#E8C97A]/20" />
+                  <div className="absolute right-[12%] top-1/2 h-12 w-px -translate-y-1/2 bg-[#E8C97A]/60" />
+                </motion.div>
+                <motion.div
+                  style={{ x: useTransform(scrollYProgress, [0, 0.72], [0, "48%"]), rotateY: useTransform(scrollYProgress, [0, 0.72], [0, 24]), opacity: useTransform(scrollYProgress, [0, 0.72], [0.92, 0.34]) }}
+                  className="absolute inset-y-0 right-0 w-1/2 origin-right border border-white/20 bg-gradient-to-bl from-[#172541]/95 via-[#101C35]/90 to-[#0A1328]/95 shadow-[-18px_0_50px_rgba(0,0,0,.25)]"
+                >
+                  <div className="absolute inset-[10%] border border-[#E8C97A]/20" />
+                  <div className="absolute left-[12%] top-1/2 h-12 w-px -translate-y-1/2 bg-[#E8C97A]/60" />
+                </motion.div>
+                <motion.div style={{ opacity: lightOpacity, scale: useTransform(scrollYProgress, [0, 0.72], [0.35, 1.25]) }} className="absolute inset-[12%] -z-10 bg-[radial-gradient(ellipse_at_center,rgba(232,201,122,.32)_0%,rgba(110,139,185,.13)_38%,transparent_72%)] blur-2xl" />
+                <motion.div style={{ scaleX: useTransform(scrollYProgress, [0, 0.72], [0.12, 1]), opacity: lightOpacity }} className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 border border-[#E8C97A]/35" />
+                <div className="absolute left-1/2 top-1/2 h-[52%] w-[52%] -translate-x-1/2 -translate-y-1/2 border border-white/15" />
+              </div>
+              <motion.div style={{ opacity: lightOpacity, scale: apertureScale }} className="absolute left-[68%] top-1/2 h-[26vh] w-[26vh] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8C97A]/12 blur-[90px]" />
               <div className="absolute bottom-[14%] left-[50%] h-px w-[36%] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
               <motion.div
                 style={{ width: lineProgress }}
