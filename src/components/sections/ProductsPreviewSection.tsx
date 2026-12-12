@@ -28,7 +28,7 @@ export const ProductsPreviewSection: React.FC = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.65, ease: 'easeOut' }}
-        className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 p-7 sm:p-9 lg:p-12 bg-slate-50 border border-slate-200/80 rounded-[28px] lg:rounded-[36px]"
+        className="brand-hover-card grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 p-7 sm:p-9 lg:p-12 bg-slate-50 border border-slate-200/80 rounded-[28px] lg:rounded-[36px]"
       >
         <div className="flex flex-col items-start justify-center">
           <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-sm mb-6">
@@ -61,7 +61,7 @@ export const ProductsPreviewSection: React.FC = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: index * 0.07 }}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/80"
+              className="brand-hover-card p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/80"
             >
               <div className="w-10 h-10 rounded-xl bg-ice-blue/60 text-ocean-blue flex items-center justify-center mb-4">
                 <Icon size={19} />
