@@ -11,7 +11,7 @@ export const HeroSection: React.FC = () => {
 
       {/* Ambient Abstract Background */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-ice-blue/40 rounded-full blur-[120px] opacity-70" />
+        <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-ice-blue/35 rounded-full blur-[120px] opacity-70" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-lavender/30 rounded-full blur-[100px] opacity-60" />
       </div>
 
@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('outbound_product_click', { product: 'echonote', source: 'hero_primary_cta' })}
-              className="group flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-slate-900 text-white text-[15px] font-bold hover:bg-slate-800 transition-all w-full sm:w-auto shadow-md hover:shadow-lg hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+              className="group flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-gradient-to-r from-[#168BFF] via-[#765BFF] to-[#FF934D] text-white text-[15px] font-bold hover:shadow-lg transition-all w-full sm:w-auto shadow-md hover:shadow-lg hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
             >
               Explore EchoNote
               <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform opacity-80" />
@@ -118,7 +118,7 @@ export const HeroSection: React.FC = () => {
                   whileInView={{ width: "62%" }}
                   viewport={{ once: true }}
                   transition={{ duration: 1, delay: 0.15 }}
-                  className="h-full rounded-full bg-ocean-blue"
+                  className="h-full rounded-full bg-gradient-to-r from-[#168BFF] via-[#D94BC6] to-[#FFB443]"
                 />
               </div>
               <div className="flex justify-between mt-2 text-[11px] text-slate-400">
@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ delay: 0.2 }}
                 className="rounded-2xl bg-ice-blue/45 border border-sky-blue/30 p-3"
               >
-                <span className="block text-[10px] font-bold text-ocean-blue uppercase tracking-wide mb-1">Tasks</span>
+                <span className="block text-[10px] font-bold brand-spectrum-text uppercase tracking-wide mb-1">Tasks</span>
                 <span className="text-[17px] font-bold text-slate-900">Task board</span>
                 <span className="block text-[11px] text-slate-500">Plan and assign work</span>
               </motion.div>
