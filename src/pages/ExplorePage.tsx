@@ -72,12 +72,13 @@ const ExplorePage: React.FC = () => {
             className="relative mx-auto flex min-h-[390px] w-full max-w-[560px] items-center justify-center"
             aria-label="Human intent moves through research, design and engineering into useful action"
           >
-            <div className="absolute inset-x-[4%] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#E8C97A]/50 to-transparent" />
+            <div className="absolute inset-x-[4%] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <div className="absolute left-[12%] right-[12%] top-[13%] h-[3px] rounded-full opacity-90" style={{ background: "linear-gradient(90deg, #5DA9FF 0%, #3E82FF 25%, #A874FF 55%, #F58AC7 76%, #FFBC5E 100%)" }} />
             <div className="relative z-10 grid w-full grid-cols-3 gap-3 sm:gap-4">
               {[
-                { step: '01', title: 'Understand', detail: 'Start with people', tint: 'border-[#8ED8FF]/35', glow: 'bg-[#8ED8FF]/10' },
-                { step: '02', title: 'Create', detail: 'Shape useful ideas', tint: 'border-[#A874FF]/35', glow: 'bg-[#A874FF]/10' },
-                { step: '03', title: 'Empower', detail: 'Make progress real', tint: 'border-[#FFBC5E]/35', glow: 'bg-[#FFBC5E]/10' },
+                { step: '01', title: 'Understand', detail: 'Start with people', tint: 'border-[#5DA9FF]/65', glow: 'bg-[#5DA9FF]' },
+                { step: '02', title: 'Create', detail: 'Shape useful ideas', tint: 'border-[#A874FF]/65', glow: 'bg-[#A874FF]' },
+                { step: '03', title: 'Empower', detail: 'Make progress real', tint: 'border-[#FFBC5E]/65', glow: 'bg-[#FFBC5E]' },
               ].map((item, index) => (
                 <motion.div
                   key={item.step}
@@ -89,7 +90,7 @@ const ExplorePage: React.FC = () => {
                   <div className={`absolute inset-x-0 top-0 h-1 ${item.glow}`} />
                   <div className="flex items-center justify-between">
                     <span className="text-[9px] font-semibold tracking-[.22em] text-[#AAB7CA]">{item.step}</span>
-                    <span className="h-2 w-2 rounded-full bg-[#E8C97A] shadow-[0_0_12px_rgba(232,201,122,.45)]" />
+                    <span className={`h-2 w-2 rounded-full ${index === 0 ? "bg-[#5DA9FF]" : index === 1 ? "bg-[#A874FF]" : "bg-[#FFBC5E]"}`} />
                   </div>
                   <div>
                     <p className="text-[clamp(16px,2vw,22px)] font-medium tracking-[-.035em] text-[#F7F3EA]">{item.title}</p>
@@ -135,7 +136,7 @@ const ExplorePage: React.FC = () => {
       </section>
 
       {/* What guides decisions */}
-      <section className="bg-[#EAE7DF] px-6 py-24 md:px-14 lg:px-20 lg:py-28">
+      <section className="bg-[#F4F5F7] px-6 py-24 md:px-14 lg:px-20 lg:py-28">
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <Reveal>
@@ -146,7 +147,7 @@ const ExplorePage: React.FC = () => {
               These principles help us evaluate what is worth building—and what technology should never take away.
             </Reveal>
           </div>
-          <div className="grid gap-px overflow-hidden border border-[#D3CEC3] bg-[#D3CEC3] md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             {principles.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -156,7 +157,7 @@ const ExplorePage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: .2 }}
                   transition={{ duration: .6, delay: index * .08 }}
-                  className="group brand-hover-card flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#F6F4EF] md:p-9"
+                  className={`group brand-hover-card flex min-h-[320px] flex-col p-7 md:p-9 ${index === 0 ? "border-[#D8F2FF] bg-[#D8F2FF]/45" : index === 1 ? "border-[#D7B6FF] bg-[#D7B6FF]/25" : "border-[#FFBC5E]/45 bg-[#FFBC5E]/10"}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] tracking-[.25em] text-[#967B48]">{item.number} / 03</span>
@@ -185,12 +186,12 @@ const ExplorePage: React.FC = () => {
             </p>
           </Reveal>
           <Reveal delay={.1} className="relative overflow-hidden rounded-[4px] bg-[#091329] p-8 text-[#F7F3EA] sm:p-10 lg:p-12">
-            <div className="absolute -right-16 -top-20 h-[300px] w-[300px] rounded-full border border-[#E8C97A]/20" />
+            <div className="absolute -right-16 -top-20 h-[300px] w-[300px] rounded-full border border-[#5DA9FF]/30" />
             <div className="absolute -right-3 -top-8 h-[210px] w-[210px] rounded-full border border-white/10" />
             <div className="relative">
               <div className="flex items-center gap-3">
                 <img src="/assets/echonote-icon.png" alt="EchoNote" width="40" height="40" className="h-10 w-10 rounded-xl bg-white/95 p-1.5 object-contain" />
-                <span className="text-[10px] font-semibold uppercase tracking-[.24em] text-[#E8C97A]">Our active product</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[.24em] text-[#8ED8FF]">Our active product</span>
               </div>
               <h3 className="mt-9 text-[clamp(34px,4vw,48px)] font-medium tracking-[-.05em]">EchoNote</h3>
               <p className="mt-4 max-w-[470px] text-[15px] leading-[1.85] text-[#B9C2D3]">
