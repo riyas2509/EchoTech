@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('outbound_product_click', { product: 'echonote', source: 'hero_primary_cta' })}
-              className="group flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-gradient-to-r from-[#168BFF] via-[#765BFF] to-[#FF934D] text-white text-[15px] font-bold hover:shadow-lg transition-all w-full sm:w-auto shadow-md hover:shadow-lg hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+              className="group flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-[#101A30] text-white text-[15px] font-semibold border border-[#101A30] hover:bg-[#1D2B46] hover:border-[#B99751] hover:shadow-[0_8px_24px_rgba(16,26,48,.16)] transition-all duration-300 w-full sm:w-auto shadow-sm hover:-translate-y-[1px] outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
             >
               Explore EchoNote
               <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform opacity-80" />
@@ -118,7 +118,7 @@ export const HeroSection: React.FC = () => {
                   whileInView={{ width: "62%" }}
                   viewport={{ once: true }}
                   transition={{ duration: 1, delay: 0.15 }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#168BFF] via-[#D94BC6] to-[#FFB443]"
+                  className="h-full rounded-full bg-[#3E82FF]"
                 />
               </div>
               <div className="flex justify-between mt-2 text-[11px] text-slate-400">
@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ delay: 0.2 }}
                 className="rounded-2xl bg-ice-blue/45 border border-sky-blue/30 p-3"
               >
-                <span className="block text-[10px] font-bold brand-spectrum-text uppercase tracking-wide mb-1">Tasks</span>
+                <span className="block text-[10px] font-bold text-[#3E82FF] uppercase tracking-wide mb-1">Tasks</span>
                 <span className="text-[17px] font-bold text-slate-900">Task board</span>
                 <span className="block text-[11px] text-slate-500">Plan and assign work</span>
               </motion.div>
@@ -167,7 +167,7 @@ export const HeroSection: React.FC = () => {
               <div className="w-12 h-12 rounded-full bg-cloud-gray border border-mist-gray flex items-center justify-center shrink-0">
                 <MessageSquare size={20} className="text-slate-400" />
               </div>
-              <div className="bg-ocean-blue text-white p-5 rounded-3xl rounded-bl-sm shadow-md max-w-[80%]">
+              <div className="bg-[#101A30] text-white p-5 rounded-3xl rounded-bl-sm shadow-md max-w-[80%]">
                 <p className="text-[16px] font-medium leading-relaxed">
                   "Project launch: align the team, clarify ownership, and keep delivery on schedule."
                 </p>
@@ -176,11 +176,11 @@ export const HeroSection: React.FC = () => {
 
             {/* Magic Extraction */}
             <div className="flex items-center justify-center py-2">
-              <div className="w-[2px] h-8 bg-gradient-to-b from-ocean-blue to-violet relative">
+              <div className="w-[2px] h-8 bg-gradient-to-b from-[#5DA9FF] to-[#B99751] relative">
                 <motion.div
                   animate={reduceMotion ? { top: '50%' } : { top: ['0%', '100%', '0%'] }}
                   transition={{ duration: 2, repeat: reduceMotion ? 0 : Infinity, ease: "easeInOut" }}
-                  className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_10px_rgba(168,116,255,1)]"
+                  className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_10px_rgba(185,151,81,.65)]"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.6, delay: 1 }}
                 className="bg-white p-5 rounded-3xl border border-mist-gray shadow-sm hover:shadow-md transition-shadow group cursor-default"
               >
-                <div className="w-10 h-10 rounded-2xl bg-lavender/20 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-2xl bg-lavender/20 flex items-center justify-center mb-4 group-hover:scale-[1.02] transition-transform">
                   <GitPullRequest size={18} className="text-deep-purple" />
                 </div>
                 <span className="text-[12px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Decision</span>
