@@ -64,31 +64,48 @@ const ExplorePage: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Human agency is the centre; research, design and engineering support it. */}
+          {/* A practical model of EchoTech's work: human intent becomes useful action. */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: .94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: .15 }}
-            className="relative mx-auto aspect-square w-full max-w-[520px]"
-            aria-label="Human agency at the centre of research, design and engineering"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: .9, delay: .12 }}
+            className="relative mx-auto flex min-h-[390px] w-full max-w-[560px] items-center justify-center"
+            aria-label="Human intent moves through research, design and engineering into useful action"
           >
-            <div className="absolute inset-[7%] rounded-full border border-white/10" />
-            <div className="absolute inset-[19%] rounded-full border border-[#E8C97A]/25" />
-            <div className="absolute inset-[31%] rounded-full border border-white/15" />
-            <div className="absolute left-1/2 top-1/2 h-[48%] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#E8C97A]/55 to-transparent" />
-            <div className="absolute left-1/2 top-1/2 h-px w-[48%] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-[#E8C97A]/55 to-transparent" />
-            <div className="absolute left-1/2 top-1/2 flex h-[112px] w-[112px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8C97A]/45 bg-[#111F3B] shadow-[0_0_70px_rgba(232,201,122,.10)]">
-              <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#E8C97A]">People</span>
+            <div className="absolute inset-x-[4%] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#E8C97A]/50 to-transparent" />
+            <div className="relative z-10 grid w-full grid-cols-3 gap-3 sm:gap-4">
+              {[
+                { step: '01', title: 'Understand', detail: 'Start with people', tint: 'border-[#8ED8FF]/35', glow: 'bg-[#8ED8FF]/10' },
+                { step: '02', title: 'Create', detail: 'Shape useful ideas', tint: 'border-[#A874FF]/35', glow: 'bg-[#A874FF]/10' },
+                { step: '03', title: 'Empower', detail: 'Make progress real', tint: 'border-[#FFBC5E]/35', glow: 'bg-[#FFBC5E]/10' },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.step}
+                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: .6, delay: .3 + index * .14 }}
+                  className={`relative flex min-h-[230px] flex-col justify-between border ${item.tint} bg-[#111F3B]/90 p-4 shadow-[0_18px_45px_rgba(0,0,0,.18)] backdrop-blur-sm sm:min-h-[270px] sm:p-6`}
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 ${item.glow}`} />
+                  <div className="flex items-center justify-between">
+                    <span className="text-[9px] font-semibold tracking-[.22em] text-[#AAB7CA]">{item.step}</span>
+                    <span className="h-2 w-2 rounded-full bg-[#E8C97A] shadow-[0_0_12px_rgba(232,201,122,.45)]" />
+                  </div>
+                  <div>
+                    <p className="text-[clamp(16px,2vw,22px)] font-medium tracking-[-.035em] text-[#F7F3EA]">{item.title}</p>
+                    <p className="mt-2 text-[10px] leading-[1.6] text-[#AAB7CA] sm:text-[11px]">{item.detail}</p>
+                  </div>
+                  <div className="h-px w-full bg-white/10" />
+                </motion.div>
+              ))}
             </div>
-            <div className="absolute left-[8%] top-[23%] rounded-full border border-white/15 bg-[#101D36]/90 px-4 py-3 text-[9px] uppercase tracking-[.2em] text-[#C5CCDA]">Research</div>
-            <div className="absolute right-[2%] top-[39%] rounded-full border border-white/15 bg-[#101D36]/90 px-4 py-3 text-[9px] uppercase tracking-[.2em] text-[#C5CCDA]">Design</div>
-            <div className="absolute bottom-[14%] left-[21%] rounded-full border border-white/15 bg-[#101D36]/90 px-4 py-3 text-[9px] uppercase tracking-[.2em] text-[#C5CCDA]">Engineering</div>
-            <motion.span
-              className="absolute left-[17%] top-[53%] h-2 w-2 rounded-full bg-[#E8C97A] shadow-[0_0_16px_rgba(232,201,122,.55)]"
-              animate={reduceMotion ? undefined : { opacity: [.45, 1, .45], scale: [1, 1.25, 1] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <span className="absolute right-[18%] top-[19%] h-1.5 w-1.5 rounded-full bg-white/60" />
+            <motion.div
+              className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap border border-[#E8C97A]/30 bg-[#091329] px-5 py-3 text-[9px] font-semibold uppercase tracking-[.24em] text-[#E8C97A]"
+              animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              Human intent at the centre
+            </motion.div>
           </motion.div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#E8C97A]/40 to-transparent" />
@@ -139,15 +156,15 @@ const ExplorePage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: .2 }}
                   transition={{ duration: .6, delay: index * .08 }}
-                  className="group brand-hover-card flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#14213A] md:p-9"
+                  className="group brand-hover-card flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#F6F4EF] md:p-9"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] tracking-[.25em] text-[#967B48]">{item.number} / 03</span>
-                    <Icon size={22} strokeWidth={1.3} className="text-[#967B48] transition-transform duration-500 group-hover:rotate-6 group-hover:text-[#E8C97A]" />
+                    <Icon size={22} strokeWidth={1.3} className="text-[#967B48] transition-transform duration-500 group-hover:rotate-6 group-hover:text-[#967B48]" />
                   </div>
                   <div className="mt-auto">
-                    <h3 className="text-[26px] font-medium tracking-[-.04em] text-[#101A30] transition-colors group-hover:text-white">{item.title}</h3>
-                    <p className="mt-4 max-w-[300px] text-[14px] leading-[1.8] text-[#737987] transition-colors group-hover:text-[#C3CAD5]">{item.detail}</p>
+                    <h3 className="text-[26px] font-medium tracking-[-.04em] text-[#101A30] transition-colors group-hover:text-[#101A30]">{item.title}</h3>
+                    <p className="mt-4 max-w-[300px] text-[14px] leading-[1.8] text-[#737987] transition-colors group-hover:text-[#737987]">{item.detail}</p>
                   </div>
                   <div className="mt-8 h-px w-10 bg-[#B99751] transition-all duration-300 group-hover:w-14" />
                 </motion.article>
