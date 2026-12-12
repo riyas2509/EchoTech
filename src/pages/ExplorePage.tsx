@@ -48,14 +48,14 @@ const ExplorePage: React.FC = () => {
             <p className="mb-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.32em] text-[#E8C97A]">
               <span className="h-px w-8 bg-[#E8C97A]" /> About EchoTech
             </p>
-            <h1 className="max-w-[800px] text-balance text-[clamp(48px,7vw,94px)] font-medium leading-[.98] tracking-[-.065em]">
+            <h1 className="max-w-[800px] text-balance text-[clamp(46px,6.2vw,82px)] font-medium leading-[1.02] tracking-[-.055em]">
               Technology is the medium. <span className="text-[#E8C97A]">People are the point.</span>
             </h1>
             <p className="mt-9 max-w-[550px] text-[16px] leading-[1.9] text-[#B9C2D3] sm:text-[18px]">
               EchoTech is a human-centric technology company. We research, design, and develop products that empower people, enhance human capabilities, and simplify complex challenges.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link to="/products" onClick={() => window.scrollTo(0, 0)} className="group inline-flex items-center gap-3 border-b border-[#E8C97A]/60 pb-3 text-[13px] font-semibold text-white transition-colors hover:text-[#E8C97A]">
+              <Link to="/products" onClick={() => window.scrollTo(0, 0)} className="group inline-flex items-center gap-3 border-b border-[#E8C97A]/60 pb-3 text-[13px] font-semibold text-white transition-colors hover:text-[#F0D99C]">
                 Explore EchoNote <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
               <a href="#why-we-exist" className="inline-flex items-center gap-2 text-[13px] font-medium text-[#B9C2D3] transition-colors hover:text-white">
@@ -77,7 +77,7 @@ const ExplorePage: React.FC = () => {
             <div className="absolute inset-[31%] rounded-full border border-white/15" />
             <div className="absolute left-1/2 top-1/2 h-[48%] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#E8C97A]/55 to-transparent" />
             <div className="absolute left-1/2 top-1/2 h-px w-[48%] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-[#E8C97A]/55 to-transparent" />
-            <div className="absolute left-1/2 top-1/2 flex h-[112px] w-[112px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8C97A]/50 bg-[#111F3B] shadow-[0_0_70px_rgba(232,201,122,.10)]">
+            <div className="absolute left-1/2 top-1/2 flex h-[112px] w-[112px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8C97A]/45 bg-[#111F3B] shadow-[0_0_70px_rgba(232,201,122,.10)]">
               <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#E8C97A]">People</span>
             </div>
             <div className="absolute left-[8%] top-[23%] rounded-full border border-white/15 bg-[#101D36]/90 px-4 py-3 text-[9px] uppercase tracking-[.2em] text-[#C5CCDA]">Research</div>
@@ -139,7 +139,7 @@ const ExplorePage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: .2 }}
                   transition={{ duration: .6, delay: index * .08 }}
-                  className="group flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-500 hover:bg-[#101B32] md:p-9"
+                  className="group flex min-h-[320px] flex-col bg-[#F6F4EF] p-7 transition-colors duration-300 hover:bg-[#14213A] md:p-9"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] tracking-[.25em] text-[#967B48]">{item.number} / 03</span>
@@ -149,7 +149,7 @@ const ExplorePage: React.FC = () => {
                     <h3 className="text-[26px] font-medium tracking-[-.04em] text-[#101A30] transition-colors group-hover:text-white">{item.title}</h3>
                     <p className="mt-4 max-w-[300px] text-[14px] leading-[1.8] text-[#737987] transition-colors group-hover:text-[#C3CAD5]">{item.detail}</p>
                   </div>
-                  <div className="mt-8 h-px w-10 bg-[#B99751] transition-all duration-500 group-hover:w-16" />
+                  <div className="mt-8 h-px w-10 bg-[#B99751] transition-all duration-300 group-hover:w-14" />
                 </motion.article>
               );
             })}
