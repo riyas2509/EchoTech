@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Layers3, Network } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass, Layers3, Network } from 'lucide-react';
 import { EchoNoteSection } from '@/components/sections/EchoNoteSection';
 import { SEO } from '@/components/common/SEO';
 
